@@ -205,9 +205,9 @@ function App() {
         return calculateComboTotalVp([t1, t, t3], pokemonCopies) <= 30;
       } else {
         // Must have at least one valid partner for Slot 3 in activeTeams
-        return activeTeams.some(other => 
-          other.player_name !== t1Name && 
-          other.player_name !== t.player_name && 
+        return activeTeams.some(other =>
+          other.player_name !== t1Name &&
+          other.player_name !== t.player_name &&
           calculateComboTotalVp([t1, t, other], pokemonCopies) <= 30
         );
       }
@@ -233,9 +233,9 @@ function App() {
         return calculateComboTotalVp([t1, t2, t], pokemonCopies) <= 30;
       } else {
         // Must have at least one valid partner for Slot 2 in activeTeams
-        return activeTeams.some(other => 
-          other.player_name !== t1Name && 
-          other.player_name !== t.player_name && 
+        return activeTeams.some(other =>
+          other.player_name !== t1Name &&
+          other.player_name !== t.player_name &&
           calculateComboTotalVp([t1, other, t], pokemonCopies) <= 30
         );
       }
@@ -262,9 +262,9 @@ function App() {
     const t2 = activeTeams.find(t => t.player_name === t2Name);
     const t3 = activeTeams.find(t => t.player_name === t3Name);
 
-    const candidates = activeTeams.filter(t => 
-      t.player_name !== t1Name && 
-      t.player_name !== t2Name && 
+    const candidates = activeTeams.filter(t =>
+      t.player_name !== t1Name &&
+      t.player_name !== t2Name &&
       t.player_name !== t3Name &&
       !isolatedTeams.some(iso => iso.player_name === t.player_name)
     );
@@ -501,9 +501,9 @@ function App() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 flex-1 overflow-y-auto pr-1 custom-scrollbar">
             {orderedTeams.map((team, idx) => (
-              <TeamCardRow 
-                key={`${team.player_name}-${idx}`} 
-                team={team} 
+              <TeamCardRow
+                key={`${team.player_name}-${idx}`}
+                team={team}
                 isExcluded={excludedTeamNames.includes(team.player_name)}
                 isIsolated={isolatedTeams.some(iso => iso.player_name === team.player_name)}
                 toggleExcludeTeam={toggleExcludeTeam}
@@ -561,7 +561,7 @@ function App() {
               <div className="flex justify-between items-center">
                 <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Slot #1 - Time Base</span>
                 {selectedTeams[0] && (
-                  <button 
+                  <button
                     onClick={() => clearSlot(0)}
                     className="text-[9px] text-red-400 hover:text-red-350 cursor-pointer font-bold px-1.5 py-0.5 rounded bg-red-950/20 border border-red-900/30 hover:border-red-900/60 transition-colors"
                   >
@@ -629,7 +629,7 @@ function App() {
                       const combo = [t1, teamA, teamB].filter((x): x is TeamData => !!x);
 
                       return (
-                        <div 
+                        <div
                           key={`${teamA.player_name}-${teamB ? teamB.player_name : 'null'}-${idx}`}
                           onClick={() => {
                             setSelectedTeams(prev => [prev[0], teamA.player_name, teamB ? teamB.player_name : '']);
@@ -662,7 +662,7 @@ function App() {
                               </div>
                             )}
                           </div>
-                          
+
                           <div className="shrink-0 flex flex-col items-end gap-1 pl-2 border-l border-slate-800/50">
                             <span className="text-[9px] text-emerald-450 bg-emerald-950/20 border border-emerald-900/30 px-1.5 py-0.2 rounded font-bold">
                               {totalVp} VP
@@ -694,7 +694,7 @@ function App() {
                 <div className="flex justify-between items-center">
                   <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Slot #2 - Segundo Time</span>
                   {selectedTeams[1] && (
-                    <button 
+                    <button
                       onClick={() => clearSlot(1)}
                       className="text-[9px] text-red-400 hover:text-red-350 cursor-pointer font-bold px-1.5 py-0.5 rounded bg-red-950/20 border border-red-900/30 hover:border-red-900/60 transition-colors"
                     >
@@ -783,7 +783,7 @@ function App() {
                       const cost1 = calculateTeamTransitionCost(t1, t, pokemonCopies).vpCost;
                       const cost3 = calculateTeamTransitionCost(t3, t, pokemonCopies).vpCost;
                       const estimatedTotal = calculateComboTotalVp([t1, t, t3], pokemonCopies);
-                      
+
                       const combo = [t1, t, t3].filter((x): x is TeamData => !!x);
 
                       return (
@@ -840,7 +840,7 @@ function App() {
                       const cost1 = calculateTeamTransitionCost(t1, t, pokemonCopies).vpCost;
                       const cost2 = calculateTeamTransitionCost(t2, t, pokemonCopies).vpCost;
                       const estimatedTotal = calculateComboTotalVp([t1, t2, t], pokemonCopies);
-                      
+
                       const combo = [t1, t2, t].filter((x): x is TeamData => !!x);
 
                       return (
@@ -888,7 +888,7 @@ function App() {
                 <div className="flex justify-between items-center">
                   <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Slot #3 - Terceiro Time</span>
                   {selectedTeams[2] && (
-                    <button 
+                    <button
                       onClick={() => clearSlot(2)}
                       className="text-[9px] text-red-400 hover:text-red-350 cursor-pointer font-bold px-1.5 py-0.5 rounded bg-red-950/20 border border-red-900/30 hover:border-red-900/60 transition-colors"
                     >
@@ -973,9 +973,9 @@ function App() {
                   <div className="flex gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
                     {possibleFourthTeams.map((item, idx) => {
                       return (
-                        <div 
+                        <div
                           key={`${item.team.player_name}-${idx}`}
-                          className="bg-slate-900/70 border border-slate-800/80 rounded-lg p-2 text-left flex flex-col gap-1 w-52 shrink-0 select-none"
+                          className="bg-slate-900/70 border border-slate-800/80 rounded-lg p-2 text-left flex flex-col gap-1 w-50 shrink-0 select-none"
                         >
                           <span className="font-bold text-xs text-slate-200 truncate block w-full">{item.team.player_name}</span>
                           <div className="flex items-center justify-between gap-1 w-full">
@@ -985,7 +985,7 @@ function App() {
                               ))}
                             </div>
                           </div>
-                          
+
                           <div className="flex flex-col gap-1 border-t border-slate-800/40 pt-1 mt-0.5">
                             <span className="text-[8.5px] text-slate-500 uppercase font-bold">Trocas Possíveis:</span>
                             <div className="flex flex-wrap gap-1">
@@ -1008,52 +1008,52 @@ function App() {
         </section>
       </div>
 
-      <AddTeamModal 
-        isOpen={showAddModal} 
-        onClose={() => setShowAddModal(false)} 
-        onSave={handleSaveTeam} 
+      <AddTeamModal
+        isOpen={showAddModal}
+        onClose={() => setShowAddModal(false)}
+        onSave={handleSaveTeam}
       />
 
-      <FrequencyModal 
-        isOpen={showAnalysisModal} 
-        onClose={() => setShowAnalysisModal(false)} 
-        pokemonFrequencies={pokemonFrequencies} 
-        pokemonCopies={pokemonCopies} 
-        setPokemonCopies={setPokemonCopies} 
+      <FrequencyModal
+        isOpen={showAnalysisModal}
+        onClose={() => setShowAnalysisModal(false)}
+        pokemonFrequencies={pokemonFrequencies}
+        pokemonCopies={pokemonCopies}
+        setPokemonCopies={setPokemonCopies}
       />
 
-      <AverageBaseCostsModal 
-        isOpen={showAverageModal} 
-        onClose={() => setShowAverageModal(false)} 
-        activeTeams={activeTeams} 
-        averageTeamA={averageTeamA} 
-        averageTeamB={averageTeamB} 
-        setAverageTeamA={setAverageTeamA} 
-        setAverageTeamB={setAverageTeamB} 
-        averageAnalysisData={averageAnalysisData} 
+      <AverageBaseCostsModal
+        isOpen={showAverageModal}
+        onClose={() => setShowAverageModal(false)}
+        activeTeams={activeTeams}
+        averageTeamA={averageTeamA}
+        averageTeamB={averageTeamB}
+        setAverageTeamA={setAverageTeamA}
+        setAverageTeamB={setAverageTeamB}
+        averageAnalysisData={averageAnalysisData}
       />
 
-      <CompareTeamsModal 
-        isOpen={showCompareModal} 
-        onClose={() => setShowCompareModal(false)} 
-        activeTeams={activeTeams} 
-        pokemonFrequencies={pokemonFrequencies} 
-        comparePokemon={comparePokemon} 
-        setComparePokemon={setComparePokemon} 
-        compareReferenceTeam={compareReferenceTeam} 
-        setCompareReferenceTeam={setCompareReferenceTeam} 
+      <CompareTeamsModal
+        isOpen={showCompareModal}
+        onClose={() => setShowCompareModal(false)}
+        activeTeams={activeTeams}
+        pokemonFrequencies={pokemonFrequencies}
+        comparePokemon={comparePokemon}
+        setComparePokemon={setComparePokemon}
+        compareReferenceTeam={compareReferenceTeam}
+        setCompareReferenceTeam={setCompareReferenceTeam}
       />
 
-      <ViewTeamModal 
-        viewingTeam={viewingTeam} 
-        onClose={() => setViewingTeam(null)} 
-        deleteTeam={deleteTeam} 
+      <ViewTeamModal
+        viewingTeam={viewingTeam}
+        onClose={() => setViewingTeam(null)}
+        deleteTeam={deleteTeam}
       />
 
       {activeTooltip && (() => {
         const { name, nature, sharingMode, x, y } = activeTooltip;
         return (
-          <div 
+          <div
             className="fixed z-[9999] bg-slate-900 text-[9px] px-1.5 py-0.5 rounded shadow-xl whitespace-nowrap text-slate-200 pointer-events-none -translate-x-1/2 -translate-y-full mb-1"
             style={{
               left: `${x}px`,

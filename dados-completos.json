@@ -1,131 +1,5 @@
 [
     {
-        "player_name": "boiruja",
-        "team": [
-            {
-                "name": "Decidueye-Hisui",
-                "item": "Scope Lens",
-                "ability": "Scrappy",
-                "moves": [
-                    "Leaf Blade",
-                    "Triple Arrows",
-                    "Sucker Punch",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Zoroark-Hisui",
-                "item": "Choice Scarf",
-                "ability": "Illusion",
-                "moves": [
-                    "Shadow Ball",
-                    "Icy Wind",
-                    "Psychic",
-                    "Flamethrower"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 0,
-                    "def": 0,
-                    "spa": 32,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Timid"
-            },
-            {
-                "name": "Liepard",
-                "item": "Focus Sash",
-                "ability": "Prankster",
-                "moves": [
-                    "Knock Off",
-                    "Yawn",
-                    "Encore",
-                    "Fake Out"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Jolly"
-            },
-            {
-                "name": "Scizor",
-                "item": "Scizorite",
-                "ability": "Technician",
-                "moves": [
-                    "Bullet Punch",
-                    "Swords Dance",
-                    "Bug Bite",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 26,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 8,
-                    "spe": 0
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Aurorus",
-                "item": "Sitrus Berry",
-                "ability": "Snow Warning",
-                "moves": [
-                    "Protect",
-                    "Blizzard",
-                    "Ancient Power",
-                    "Freeze-Dry"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 0,
-                    "def": 0,
-                    "spa": 32,
-                    "spd": 18,
-                    "spe": 6
-                },
-                "nature": "Modest"
-            },
-            {
-                "name": "Aerodactyl",
-                "item": "Aerodactylite",
-                "ability": "Unnerve",
-                "moves": [
-                    "Rock Slide",
-                    "Dual Wingbeat",
-                    "Tailwind",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Adamant"
-            }
-        ],
-        "rental_code": "7KLH893NDQ"
-    },
-    {
         "player_name": "sejun",
         "team": [
             {
@@ -504,510 +378,6 @@
         "rental_code": "G8JVKBFKXA"
     },
     {
-        "player_name": "kimpoke",
-        "team": [
-            {
-                "name": "Aerodactyl",
-                "item": "Aerodactylite",
-                "ability": "Unnerve",
-                "moves": [
-                    "Rock Slide",
-                    "Dual Wingbeat",
-                    "Tailwind",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Kangaskhan",
-                "item": "Kangaskhanite",
-                "ability": "Scrappy",
-                "moves": [
-                    "Double-Edge",
-                    "Low Kick",
-                    "Ice Punch",
-                    "Fake Out"
-                ],
-                "evs": {
-                    "hp": 32,
-                    "atk": 32,
-                    "def": 1,
-                    "spa": 0,
-                    "spd": 1,
-                    "spe": 0
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Sylveon",
-                "item": "Fairy Feather",
-                "ability": "Pixilate",
-                "moves": [
-                    "Hyper Voice",
-                    "Hyper Beam",
-                    "Quick Attack",
-                    "Detect"
-                ],
-                "evs": {
-                    "hp": 21,
-                    "atk": 0,
-                    "def": 0,
-                    "spa": 30,
-                    "spd": 0,
-                    "spe": 15
-                },
-                "nature": "Modest"
-            },
-            {
-                "name": "Farigiraf",
-                "item": "Sitrus Berry",
-                "ability": "Armor Tail",
-                "moves": [
-                    "Psychic",
-                    "Thunderbolt",
-                    "Trick Room",
-                    "Helping Hand"
-                ],
-                "evs": {
-                    "hp": 29,
-                    "atk": 0,
-                    "def": 14,
-                    "spa": 0,
-                    "spd": 23,
-                    "spe": 0
-                },
-                "nature": "Sassy"
-            },
-            {
-                "name": "Torkoal",
-                "item": "Charcoal",
-                "ability": "Drought",
-                "moves": [
-                    "Eruption",
-                    "Heat Wave",
-                    "Weather Ball",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 32,
-                    "atk": 0,
-                    "def": 1,
-                    "spa": 32,
-                    "spd": 1,
-                    "spe": 0
-                },
-                "nature": "Quiet"
-            },
-            {
-                "name": "Kingambit",
-                "item": "Focus Sash",
-                "ability": "Defiant",
-                "moves": [
-                    "Kowtow Cleave",
-                    "Iron Head",
-                    "Sucker Punch",
-                    "Low Kick"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Adamant"
-            }
-        ],
-        "rental_code": "UXV1JRJA22"
-    },
-    {
-        "player_name": "wolfeynaic",
-        "team": [
-            {
-                "name": "Mamoswine",
-                "item": "Focus Sash",
-                "ability": "Oblivious",
-                "moves": [
-                    "Protect",
-                    "Icicle Crash",
-                    "Earthquake",
-                    "Ice Shard"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Toxapex",
-                "item": "Leftovers",
-                "ability": "Regenerator",
-                "moves": [
-                    "Baneful Bunker",
-                    "Infestation",
-                    "Toxic",
-                    "Wide Guard"
-                ],
-                "evs": {
-                    "hp": 32,
-                    "atk": 0,
-                    "def": 20,
-                    "spa": 0,
-                    "spd": 14,
-                    "spe": 0
-                },
-                "nature": "Calm"
-            },
-            {
-                "name": "Sneasler",
-                "item": "White Herb",
-                "ability": "Unburden",
-                "moves": [
-                    "Protect",
-                    "Close Combat",
-                    "Fake Out",
-                    "Dire Claw"
-                ],
-                "evs": {
-                    "hp": 32,
-                    "atk": 10,
-                    "def": 9,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 15
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Hydreigon",
-                "item": "Choice Scarf",
-                "ability": "Levitate",
-                "moves": [
-                    "Dark Pulse",
-                    "Earth Power",
-                    "Snarl",
-                    "Draco Meteor"
-                ],
-                "evs": {
-                    "hp": 0,
-                    "atk": 0,
-                    "def": 0,
-                    "spa": 32,
-                    "spd": 2,
-                    "spe": 32
-                },
-                "nature": "Modest"
-            },
-            {
-                "name": "Charizard",
-                "item": "Charizardite Y",
-                "ability": "Blaze",
-                "moves": [
-                    "Protect",
-                    "Heat Wave",
-                    "Solar Beam",
-                    "Weather Ball"
-                ],
-                "evs": {
-                    "hp": 32,
-                    "atk": 0,
-                    "def": 10,
-                    "spa": 11,
-                    "spd": 0,
-                    "spe": 13
-                },
-                "nature": "Modest"
-            },
-            {
-                "name": "Incineroar",
-                "item": "Sitrus Berry",
-                "ability": "Intimidate",
-                "moves": [
-                    "Fake Out",
-                    "Parting Shot",
-                    "Flare Blitz",
-                    "Throat Chop"
-                ],
-                "evs": {
-                    "hp": 32,
-                    "atk": 0,
-                    "def": 23,
-                    "spa": 0,
-                    "spd": 11,
-                    "spe": 0
-                },
-                "nature": "Sassy"
-            }
-        ],
-        "rental_code": "4XCTUFUK6C"
-    },
-    {
-        "player_name": "cybertronvgc",
-        "team": [
-            {
-                "name": "Whimsicott",
-                "item": "Focus Sash",
-                "ability": "Prankster",
-                "moves": [
-                    "Tickle",
-                    "Tailwind",
-                    "Moonblast",
-                    "Fake Tears"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 0,
-                    "def": 0,
-                    "spa": 32,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Timid"
-            },
-            {
-                "name": "Staraptor",
-                "item": "Staraptite",
-                "ability": "Intimidate",
-                "moves": [
-                    "Brave Bird",
-                    "Close Combat",
-                    "Roost",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Jolly"
-            },
-            {
-                "name": "Garchomp",
-                "item": "Roseli Berry",
-                "ability": "Rough Skin",
-                "moves": [
-                    "Dragon Claw",
-                    "Stomping Tantrum",
-                    "Rock Tomb",
-                    "Poison Jab"
-                ],
-                "evs": {
-                    "hp": 0,
-                    "atk": 30,
-                    "def": 4,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Jolly"
-            },
-            {
-                "name": "Gholdengo",
-                "item": "Life Orb",
-                "ability": "Good as Gold",
-                "moves": [
-                    "Make It Rain",
-                    "Shadow Ball",
-                    "Power Gem",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 0,
-                    "def": 0,
-                    "spa": 32,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Modest"
-            },
-            {
-                "name": "Basculegion",
-                "item": "Mystic Water",
-                "ability": "Adaptability",
-                "moves": [
-                    "Wave Crash",
-                    "Last Respects",
-                    "Aqua Jet",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 4,
-                    "atk": 31,
-                    "def": 11,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 20
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Typhlosion-Hisui",
-                "item": "Choice Scarf",
-                "ability": "Frisk",
-                "moves": [
-                    "Eruption",
-                    "Heat Wave",
-                    "Burn Up",
-                    "Shadow Ball"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 0,
-                    "def": 0,
-                    "spa": 32,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Modest"
-            }
-        ],
-        "rental_code": "XEX629QEEY"
-    },
-    {
-        "player_name": "cona",
-        "team": [
-            {
-                "name": "Raichu",
-                "item": "Raichunite Y",
-                "ability": "Lightning Rod",
-                "moves": [
-                    "Zap Cannon",
-                    "Focus Blast",
-                    "Substitute",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 32,
-                    "atk": 0,
-                    "def": 22,
-                    "spa": 0,
-                    "spd": 4,
-                    "spe": 8
-                },
-                "nature": "Timid"
-            },
-            {
-                "name": "Incineroar",
-                "item": "Charcoal",
-                "ability": "Intimidate",
-                "moves": [
-                    "Flare Blitz",
-                    "Throat Chop",
-                    "Fake Out",
-                    "Parting Shot"
-                ],
-                "evs": {
-                    "hp": 29,
-                    "atk": 26,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 11
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Vanilluxe",
-                "item": "Choice Scarf",
-                "ability": "Snow Warning",
-                "moves": [
-                    "Blizzard",
-                    "Freeze-Dry",
-                    "Icy Wind",
-                    "Sheer Cold"
-                ],
-                "evs": {
-                    "hp": 5,
-                    "atk": 0,
-                    "def": 0,
-                    "spa": 32,
-                    "spd": 0,
-                    "spe": 29
-                },
-                "nature": "Modest"
-            },
-            {
-                "name": "Basculegion",
-                "item": "Sitrus Berry",
-                "ability": "Adaptability",
-                "moves": [
-                    "Wave Crash",
-                    "Last Respects",
-                    "Aqua Jet",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 10,
-                    "atk": 28,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 14,
-                    "spe": 14
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Sneasler",
-                "item": "Focus Sash",
-                "ability": "Poison Touch",
-                "moves": [
-                    "Poison Jab",
-                    "Close Combat",
-                    "Fake Out",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 0,
-                    "atk": 32,
-                    "def": 2,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Adamant"
-            },
-            {
-                "name": "Dragonite",
-                "item": "Dragon Fang",
-                "ability": "Multiscale",
-                "moves": [
-                    "Dragon Claw",
-                    "Extreme Speed",
-                    "Low Kick",
-                    "Protect"
-                ],
-                "evs": {
-                    "hp": 2,
-                    "atk": 32,
-                    "def": 0,
-                    "spa": 0,
-                    "spd": 0,
-                    "spe": 32
-                },
-                "nature": "Adamant"
-            }
-        ],
-        "rental_code": "PS5CRKVPSK"
-    },
-    {
         "player_name": "crystal",
         "team": [
             {
@@ -1132,5 +502,509 @@
             }
         ],
         "rental_code": "R1037TX51R"
+    },
+    {
+        "player_name": "matteo",
+        "team": [
+            {
+                "name": "Pyroar",
+                "item": "Pyroarite",
+                "ability": "Unnerve",
+                "moves": [
+                    "Heat Wave",
+                    "Overheat",
+                    "Solar Beam",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 7,
+                    "atk": 0,
+                    "def": 0,
+                    "spa": 32,
+                    "spd": 0,
+                    "spe": 27
+                },
+                "nature": "Timid"
+            },
+            {
+                "name": "Ninetales",
+                "item": "Choice Scarf",
+                "ability": "Drought",
+                "moves": [
+                    "Heat Wave",
+                    "Overheat",
+                    "Solar Beam",
+                    "Fake Tears"
+                ],
+                "evs": {
+                    "hp": 2,
+                    "atk": 0,
+                    "def": 0,
+                    "spa": 32,
+                    "spd": 0,
+                    "spe": 32
+                },
+                "nature": "Modest"
+            },
+            {
+                "name": "Whimsicott",
+                "item": "Focus Sash",
+                "ability": "Prankster",
+                "moves": [
+                    "Moonblast",
+                    "Tailwind",
+                    "Sunny Day",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 1,
+                    "atk": 0,
+                    "def": 1,
+                    "spa": 32,
+                    "spd": 0,
+                    "spe": 32
+                },
+                "nature": "Timid"
+            },
+            {
+                "name": "Floette-Eternal",
+                "item": "Floettite",
+                "ability": "Flower Veil",
+                "moves": [
+                    "Moonblast",
+                    "Light of Ruin",
+                    "Dazzling Gleam",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 2,
+                    "atk": 0,
+                    "def": 0,
+                    "spa": 32,
+                    "spd": 0,
+                    "spe": 32
+                },
+                "nature": "Modest"
+            },
+            {
+                "name": "Basculegion",
+                "item": "Life Orb",
+                "ability": "Adaptability",
+                "moves": [
+                    "Wave Crash",
+                    "Last Respects",
+                    "Aqua Jet",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 4,
+                    "atk": 32,
+                    "def": 10,
+                    "spa": 0,
+                    "spd": 0,
+                    "spe": 20
+                },
+                "nature": "Adamant"
+            },
+            {
+                "name": "Farigiraf",
+                "item": "Sitrus Berry",
+                "ability": "Armor Tail",
+                "moves": [
+                    "Psychic",
+                    "Thunderbolt",
+                    "Trick Room",
+                    "Helping Hand"
+                ],
+                "evs": {
+                    "hp": 25,
+                    "atk": 0,
+                    "def": 26,
+                    "spa": 0,
+                    "spd": 15,
+                    "spe": 0
+                },
+                "nature": "Bold"
+            }
+        ],
+        "rental_code": "G5QEE9V4M8"
+    },
+    {
+        "player_name": "slow",
+        "team": [
+            {
+                "name": "Hydreigon",
+                "item": "Choice Scarf",
+                "ability": "Levitate",
+                "moves": [
+                    "Heat Wave",
+                    "Dark Pulse",
+                    "Draco Meteor",
+                    "Snarl"
+                ],
+                "evs": {
+                    "hp": 8,
+                    "atk": 0,
+                    "def": 1,
+                    "spa": 25,
+                    "spd": 0,
+                    "spe": 32
+                },
+                "nature": "Modest"
+            },
+            {
+                "name": "Garchomp",
+                "item": "Sitrus Berry",
+                "ability": "Rough Skin",
+                "moves": [
+                    "Earthquake",
+                    "Rock Slide",
+                    "Dragon Claw",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 31,
+                    "atk": 14,
+                    "def": 4,
+                    "spa": 0,
+                    "spd": 3,
+                    "spe": 14
+                },
+                "nature": "Adamant"
+            },
+            {
+                "name": "Metagross",
+                "item": "Metagrossite",
+                "ability": "Clear Body",
+                "moves": [
+                    "Iron Head",
+                    "Hammer Arm",
+                    "Bullet Punch",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 30,
+                    "atk": 32,
+                    "def": 1,
+                    "spa": 0,
+                    "spd": 1,
+                    "spe": 2
+                },
+                "nature": "Adamant"
+            },
+            {
+                "name": "Charizard",
+                "item": "Charizardite Y",
+                "ability": "Blaze",
+                "moves": [
+                    "Protect",
+                    "Heat Wave",
+                    "Solar Beam",
+                    "Weather Ball"
+                ],
+                "evs": {
+                    "hp": 20,
+                    "atk": 0,
+                    "def": 18,
+                    "spa": 4,
+                    "spd": 0,
+                    "spe": 24
+                },
+                "nature": "Timid"
+            },
+            {
+                "name": "Grimmsnarl",
+                "item": "Roseli Berry",
+                "ability": "Prankster",
+                "moves": [
+                    "Fake Out",
+                    "Foul Play",
+                    "Reflect",
+                    "Parting Shot"
+                ],
+                "evs": {
+                    "hp": 31,
+                    "atk": 0,
+                    "def": 24,
+                    "spa": 0,
+                    "spd": 11,
+                    "spe": 0
+                },
+                "nature": "Sassy"
+            },
+            {
+                "name": "Toxapex",
+                "item": "Leftovers",
+                "ability": "Regenerator",
+                "moves": [
+                    "Infestation",
+                    "Toxic",
+                    "Baneful Bunker",
+                    "Wide Guard"
+                ],
+                "evs": {
+                    "hp": 32,
+                    "atk": 0,
+                    "def": 18,
+                    "spa": 0,
+                    "spd": 16,
+                    "spe": 0
+                },
+                "nature": "Bold"
+            }
+        ],
+        "rental_code": "AH78GPXVR0"
+    },
+    {
+        "player_name": "lexicon",
+        "team": [
+            {
+                "name": "Scrafty",
+                "item": "Scraftinite",
+                "ability": "Intimidate",
+                "moves": [
+                    "Close Combat",
+                    "Knock Off",
+                    "Iron Head",
+                    "Fake Out"
+                ],
+                "evs": {
+                    "hp": 32,
+                    "atk": 32,
+                    "def": 0,
+                    "spa": 0,
+                    "spd": 2,
+                    "spe": 0
+                },
+                "nature": "Brave"
+            },
+            {
+                "name": "Vileplume",
+                "item": "Focus Sash",
+                "ability": "Chlorophyll",
+                "moves": [
+                    "Sludge Bomb",
+                    "Sleep Powder",
+                    "After You",
+                    "Leaf Storm"
+                ],
+                "evs": {
+                    "hp": 2,
+                    "atk": 0,
+                    "def": 0,
+                    "spa": 32,
+                    "spd": 0,
+                    "spe": 32
+                },
+                "nature": "Timid"
+            },
+            {
+                "name": "Staraptor",
+                "item": "Choice Scarf",
+                "ability": "Intimidate",
+                "moves": [
+                    "Brave Bird",
+                    "Close Combat",
+                    "U-turn",
+                    "Final Gambit"
+                ],
+                "evs": {
+                    "hp": 32,
+                    "atk": 2,
+                    "def": 0,
+                    "spa": 0,
+                    "spd": 0,
+                    "spe": 32
+                },
+                "nature": "Jolly"
+            },
+            {
+                "name": "Farigiraf",
+                "item": "Sitrus Berry",
+                "ability": "Armor Tail",
+                "moves": [
+                    "Protect",
+                    "Twin Beam",
+                    "Thunderbolt",
+                    "Trick Room"
+                ],
+                "evs": {
+                    "hp": 29,
+                    "atk": 0,
+                    "def": 14,
+                    "spa": 0,
+                    "spd": 23,
+                    "spe": 0
+                },
+                "nature": "Sassy"
+            },
+            {
+                "name": "Sylveon",
+                "item": "Fairy Feather",
+                "ability": "Pixilate",
+                "moves": [
+                    "Hyper Voice",
+                    "Quick Attack",
+                    "Hyper Beam",
+                    "Detect"
+                ],
+                "evs": {
+                    "hp": 5,
+                    "atk": 0,
+                    "def": 29,
+                    "spa": 30,
+                    "spd": 0,
+                    "spe": 2
+                },
+                "nature": "Quiet"
+            },
+            {
+                "name": "Torkoal",
+                "item": "Charcoal",
+                "ability": "Drought",
+                "moves": [
+                    "Eruption",
+                    "Weather Ball",
+                    "Heat Wave",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 32,
+                    "atk": 0,
+                    "def": 0,
+                    "spa": 32,
+                    "spd": 2,
+                    "spe": 0
+                },
+                "nature": "Quiet"
+            }
+        ],
+        "rental_code": "0LFD3YHB7A"
+    },
+    {
+        "player_name": "michael",
+        "team": [
+            {
+                "name": "Staraptor",
+                "item": "Staraptite",
+                "ability": "Intimidate",
+                "moves": [
+                    "Brave Bird",
+                    "Close Combat",
+                    "Tailwind",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 29,
+                    "atk": 1,
+                    "def": 0,
+                    "spa": 0,
+                    "spd": 4,
+                    "spe": 32
+                },
+                "nature": "Jolly"
+            },
+            {
+                "name": "Houndstone",
+                "item": "Sitrus Berry",
+                "ability": "Sand Rush",
+                "moves": [
+                    "Last Respects",
+                    "Will-O-Wisp",
+                    "Ally Switch",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 28,
+                    "atk": 9,
+                    "def": 9,
+                    "spa": 0,
+                    "spd": 0,
+                    "spe": 20
+                },
+                "nature": "Adamant"
+            },
+            {
+                "name": "Tyranitar",
+                "item": "Choice Scarf",
+                "ability": "Sand Stream",
+                "moves": [
+                    "Rock Slide",
+                    "Knock Off",
+                    "Ice Punch",
+                    "Low Kick"
+                ],
+                "evs": {
+                    "hp": 0,
+                    "atk": 32,
+                    "def": 2,
+                    "spa": 0,
+                    "spd": 0,
+                    "spe": 32
+                },
+                "nature": "Jolly"
+            },
+            {
+                "name": "Rotom-Wash",
+                "item": "Magnet",
+                "ability": "Levitate",
+                "moves": [
+                    "Hydro Pump",
+                    "Thunderbolt",
+                    "Volt Switch",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 32,
+                    "atk": 0,
+                    "def": 12,
+                    "spa": 15,
+                    "spd": 1,
+                    "spe": 6
+                },
+                "nature": "Modest"
+            },
+            {
+                "name": "Excadrill",
+                "item": "Focus Sash",
+                "ability": "Sand Rush",
+                "moves": [
+                    "Earthquake",
+                    "Iron Head",
+                    "Rock Slide",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 2,
+                    "atk": 32,
+                    "def": 0,
+                    "spa": 0,
+                    "spd": 0,
+                    "spe": 32
+                },
+                "nature": "Adamant"
+            },
+            {
+                "name": "Venusaur",
+                "item": "Venusaurite",
+                "ability": "Chlorophyll",
+                "moves": [
+                    "Sludge Bomb",
+                    "Earth Power",
+                    "Sleep Powder",
+                    "Protect"
+                ],
+                "evs": {
+                    "hp": 30,
+                    "atk": 0,
+                    "def": 0,
+                    "spa": 18,
+                    "spd": 0,
+                    "spe": 18
+                },
+                "nature": "Modest"
+            }
+        ],
+        "rental_code": "2UYVJBUN09"
     }
 ]
