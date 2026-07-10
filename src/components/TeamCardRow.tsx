@@ -15,31 +15,53 @@ interface TeamCardRowProps {
     x: number;
     y: number;
   } | null>>;
+  updateTeamHomeCount: (name: string, count: number) => void;
 }
 
-const TeamCardRow = React.memo(({ 
-  team, 
-  isExcluded, 
-  isIsolated, 
-  toggleExcludeTeam, 
-  setViewingTeam, 
-  setActiveTooltip 
+const TeamCardRow = React.memo(({
+  team,
+  isExcluded,
+  isIsolated,
+  toggleExcludeTeam,
+  setViewingTeam,
+  setActiveTooltip,
+  updateTeamHomeCount
 }: TeamCardRowProps) => {
   return (
-    <div className={`flex flex-col justify-between p-2 px-2.5 rounded-lg border transition-all w-full h-[65px] ${isExcluded
-        ? 'opacity-40 bg-slate-950/20 border-slate-900 shadow-none'
-        : isIsolated
-          ? 'bg-amber-950/15 border-amber-500/30 hover:bg-amber-950/25 hover:border-amber-500/40 shadow-sm shadow-amber-500/5'
-          : 'bg-indigo-950/15 border-indigo-900/20 hover:bg-indigo-950/30 hover:border-indigo-900/35'
+    <div className={`flex flex-col justify-between p-2 px-2 rounded-lg border transition-all w-full h-[65px] ${isExcluded
+      ? 'opacity-40 bg-slate-950/20 border-slate-900 shadow-none'
+      : isIsolated
+        ? 'bg-amber-950/15 border-amber-500/30 hover:bg-amber-950/25 hover:border-amber-500/40 shadow-sm shadow-amber-500/5'
+        : 'bg-indigo-950/15 border-indigo-900/20 hover:bg-indigo-950/30 hover:border-indigo-900/35'
       }`}>
-      {/* Top Row: Player Name and Rental Code */}
-      <div className="flex items-center justify-between gap-2 min-w-0">
+      {/* Top Row: Player Name and Actions/Rental Code */}
+      <div className="flex items-center justify-between gap-1 min-w-0">
         <span className="font-bold text-xs text-slate-200 truncate">{team.player_name}</span>
-        {team.rental_code && (
-          <span className="text-[10px] text-indigo-300 font-mono bg-indigo-900/30 px-1.5 py-0.5 rounded select-all shrink-0 max-w-[110px] truncate" title={team.rental_code}>
-            {team.rental_code}
-          </span>
-        )}
+
+        <div className="flex items-center gap-1 shrink-0 -mr-1">
+          {team.rental_code && (
+            <span className="text-[11px] text-indigo-300 font-mono bg-indigo-900/30 px-1 py-[2px] rounded select-all max-w-[95px] truncate leading-none" title={team.rental_code}>
+              {team.rental_code}
+            </span>
+          )}
+          <div className="flex items-center bg-slate-900/50 border border-slate-700/50 rounded px-0.5 py-[1px]" title="Quantidade de Pokémon que já tem no HOME">
+            <input
+              type="text"
+              maxLength={1}
+              value={team.home_count ?? 0}
+              onChange={(e) => {
+                const valStr = e.target.value.replace(/[^0-6]/g, '');
+                let val = valStr ? parseInt(valStr[valStr.length - 1]) : 0;
+                updateTeamHomeCount(team.player_name, val);
+              }}
+              onFocus={(e) => e.target.select()}
+              className="w-3 text-[10px] text-center bg-transparent text-slate-200 focus:outline-none focus:text-indigo-400 font-mono"
+              onClick={(e) => e.stopPropagation()}
+            />
+            <span className="text-[10px] text-slate-500 font-bold leading-none mx-[1px]">/</span>
+            <span className="text-[11px] grayscale opacity-75 leading-none">🏠</span>
+          </div>
+        </div>
       </div>
 
       {/* Bottom Row: Pokémon Icons and Actions */}

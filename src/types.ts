@@ -20,6 +20,7 @@ export interface TeamData {
     player_name: string;
     team: Pokemon[];
     rental_code?: string;
+    home_count?: number;
 }
 
 export interface CoreGroup {

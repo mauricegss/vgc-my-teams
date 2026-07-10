@@ -108,6 +108,7 @@ function App() {
       player_name: teamData.player_name,
       team: teamData.team,
       ...(teamData.rental_code ? { rental_code: teamData.rental_code } : {}),
+      ...(teamData.home_count !== undefined ? { home_count: teamData.home_count } : {}),
     }))
   );
 
@@ -134,6 +135,22 @@ function App() {
       });
     } catch {
       console.warn('Não foi possível sincronizar a exclusão com o servidor.');
+    }
+  };
+
+  const updateTeamHomeCount = async (playerName: string, count: number) => {
+    const nextTeams = teams.map(t => 
+      t.player_name === playerName ? { ...t, home_count: count } : t
+    );
+    setTeams(nextTeams);
+    try {
+      await fetch('/api/teams', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanTeamsForJson(nextTeams)),
+      });
+    } catch {
+      console.warn('Não foi possível sincronizar o home_count com o servidor.');
     }
   };
 
@@ -473,6 +490,10 @@ function App() {
     return calculateAverageBaseCosts(activeTeams, selected, pokemonCopies);
   }, [activeTeams, averageTeamA, averageTeamB, showAverageModal, pokemonCopies]);
 
+  const totalHomeCount = useMemo(() => {
+    return activeTeams.reduce((sum, t) => sum + (t.home_count ?? 0), 0);
+  }, [activeTeams]);
+
   return (
     <div className="h-screen p-2 sm:p-4 max-w-350 mx-auto flex flex-col gap-4 overflow-hidden">
       <header className="flex shrink-0 justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-800">
@@ -496,9 +517,15 @@ function App() {
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* COLUNA ESQUERDA: Banco de Times */}
         <section className="glass rounded-lg p-2.5 border-t-2 border-emerald-500 h-full min-h-0 flex flex-col">
-          <h2 className="text-sm font-bold text-emerald-400 mb-2 flex items-center gap-1 shrink-0">
-            📋 Banco de Times {teams.length - activeTeams.length > 0 ? `(${teams.length} - ${teams.length - activeTeams.length}) = (${activeTeams.length})` : `(${teams.length})`}
-          </h2>
+          <div className="flex justify-between items-center mb-2 shrink-0">
+            <h2 className="text-sm font-bold text-emerald-400 flex items-center gap-1">
+              📋 Banco de Times {teams.length - activeTeams.length > 0 ? `(${teams.length} - ${teams.length - activeTeams.length}) = (${activeTeams.length})` : `(${teams.length})`}
+            </h2>
+            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-950/50 border border-slate-800" title="Total de Pokémon que você já tem no Home (times ativos)">
+              <span className="text-[9px] grayscale opacity-75">🏠</span>
+              <span className="text-[10px] font-bold text-slate-300">{totalHomeCount}</span>
+            </div>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 flex-1 overflow-y-auto pr-1 custom-scrollbar">
             {orderedTeams.map((team, idx) => (
               <TeamCardRow
@@ -509,12 +536,13 @@ function App() {
                 toggleExcludeTeam={toggleExcludeTeam}
                 setViewingTeam={setViewingTeam}
                 setActiveTooltip={setActiveTooltip}
+                updateTeamHomeCount={updateTeamHomeCount}
               />
             ))}
             {Array.from({ length: Math.max(0, 18 - orderedTeams.length) }).map((_, idx) => (
               <div
                 key={`empty-placeholder-${idx}`}
-                className="flex flex-col justify-between gap-1.5 p-2 px-2.5 rounded-lg border border-dashed border-slate-800/40 bg-slate-900/10 opacity-30 w-full h-[65px] select-none pointer-events-none"
+                className="flex flex-col justify-between gap-1.5 p-2 px-2.5 rounded-lg border border-dashed border-slate-800/40 bg-slate-900/10 opacity-30 w-full h-[70px] select-none pointer-events-none"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-xs text-slate-500 font-mono">Time Vazio #{orderedTeams.length + idx + 1}</span>
