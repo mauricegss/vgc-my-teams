@@ -49,6 +49,27 @@ export const displayNatureName = (nature?: string): string => {
     return normalizeNatureName(nature) || 'Neutro';
 };
 
+export const getNatureStatModifiers = (natureName?: string): { plus?: keyof Pokemon['evs']; minus?: keyof Pokemon['evs'] } => {
+    const normalized = normalizeNatureName(natureName);
+    if (!normalized) return {};
+    const n = NATURES.find(item => item.name.toLowerCase() === normalized.toLowerCase());
+    if (!n) return {};
+
+    const nameToKey: Record<string, keyof Pokemon['evs']> = {
+        'Attack': 'atk',
+        'Defense': 'def',
+        'Sp. Atk': 'spa',
+        'Sp. Def': 'spd',
+        'Speed': 'spe',
+    };
+
+    const plus = nameToKey[n.increases];
+    const minus = nameToKey[n.decreases];
+
+    if (!plus || !minus || plus === minus) return {};
+    return { plus, minus };
+};
+
 const emptyStats = () => ({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 });
 
 const statAliases: Record<string, keyof Pokemon['evs']> = {
@@ -223,41 +244,6 @@ export const calculateTeamTransitionCost = (source: TeamData, target: TeamData, 
     return { vpCost, newPokemonCount, sharedPokemonCount };
 };
 
-export const calculateAverageBaseCosts = (teams: TeamData[], selectedTeamNames: string[], pokemonCopies: Record<string, number> = {}) => {
-    const selectedTeams = selectedTeamNames
-        .map(name => teams.find(team => team.player_name === name))
-        .filter(Boolean) as TeamData[];
-
-    const baseTeams = teams.filter(team => !selectedTeamNames.includes(team.player_name));
-
-    return selectedTeams.map(team => {
-        const pokemonBreakdown = team.team.map(sourcePokemon => {
-            let total = 0;
-            const k = pokemonCopies[sourcePokemon.name] || 1;
-            if (k === 1) {
-                total = baseTeams.reduce((sum, baseTeam) => {
-                    const sameSpecies = baseTeam.team.find(targetPokemon => targetPokemon.name === sourcePokemon.name);
-                    if (!sameSpecies) return sum;
-                    return sum + calculatePokemonTransitionCost(sourcePokemon, sameSpecies);
-                }, 0);
-            }
-
-            const averageCost = baseTeams.length > 0 ? total / baseTeams.length : 0;
-            return {
-                pokemon: sourcePokemon.name,
-                averageCost: Math.round(averageCost * 100) / 100,
-            };
-        });
-
-        return {
-            team,
-            pokemonBreakdown,
-            teamTotal: Math.round(pokemonBreakdown.reduce((sum, item) => sum + item.averageCost, 0) * 100) / 100,
-            baseTeamCount: baseTeams.length,
-        };
-    });
-};
-
 
 // Check if two teams are compatible (Cost up to 30 VP is allowed)
 export const areTeamsCompatible = (t1: TeamData, t2: TeamData, pokemonCopies: Record<string, number> = {}): boolean => {
@@ -322,7 +308,8 @@ export const findIsolatedTeams = (teams: TeamData[], pokemonCopies: Record<strin
     buildsMap.forEach((builds, name) => {
         const k = pokemonCopies[name] || 1;
         const variations = countPokemonVariations(builds);
-        if (variations > k) {
+        const maxNeededCopies = Math.min(variations, 3);
+        if (maxNeededCopies > k) {
             constrainedSpecies.add(name);
         }
     });

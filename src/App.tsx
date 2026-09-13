@@ -1,14 +1,13 @@
 import { useState, useMemo, useEffect } from 'react';
 import rawData from '../dados-completos.json';
 import type { TeamData, Pokemon } from './types';
-import { findIsolatedTeams, calculateTeamTransitionCost, parsePokepaste, displayNatureName, calculateAverageBaseCosts, countPokemonVariations, calculateComboTotalVp, getPokemonSharingMode } from './utils';
+import { findIsolatedTeams, calculateTeamTransitionCost, parsePokepaste, displayNatureName, countPokemonVariations, calculateComboTotalVp, getPokemonSharingMode } from './utils';
 
 // Import refactored components
 import PokemonIcon from './components/PokemonIcon';
 import TeamCardRow from './components/TeamCardRow';
 import AddTeamModal from './components/AddTeamModal';
 import FrequencyModal from './components/FrequencyModal';
-import AverageBaseCostsModal from './components/AverageBaseCostsModal';
 import CompareTeamsModal from './components/CompareTeamsModal';
 import ViewTeamModal from './components/ViewTeamModal';
 
@@ -53,9 +52,6 @@ function App() {
   });
 
   const [showCompareModal, setShowCompareModal] = useState(false);
-  const [showAverageModal, setShowAverageModal] = useState(false);
-  const [averageTeamA, setAverageTeamA] = useState<string>('');
-  const [averageTeamB, setAverageTeamB] = useState<string>('');
   const [teamA, setTeamA] = useState<string>('');
   const [teamB, setTeamB] = useState<string>('');
   const [viewingTeam, setViewingTeam] = useState<TeamData | null>(null);
@@ -77,8 +73,6 @@ function App() {
         setSelectedTeams(prevSel => prevSel.map(name => name === teamName ? '' : name));
         if (teamA === teamName) setTeamA('');
         if (teamB === teamName) setTeamB('');
-        if (averageTeamA === teamName) setAverageTeamA('');
-        if (averageTeamB === teamName) setAverageTeamB('');
         return [...prev, teamName];
       }
     });
@@ -124,8 +118,6 @@ function App() {
     setSelectedTeams(prev => prev.map(name => name === playerName ? '' : name));
     if (teamA === playerName) setTeamA('');
     if (teamB === playerName) setTeamB('');
-    if (averageTeamA === playerName) setAverageTeamA('');
-    if (averageTeamB === playerName) setAverageTeamB('');
 
     try {
       await fetch('/api/teams', {
@@ -182,6 +174,63 @@ function App() {
       }
     } catch {
       console.warn('Não foi possível sincronizar o novo time com o servidor.');
+    }
+
+    return null; // success
+  };
+
+  const handleUpdateTeam = async (
+    oldPlayerName: string,
+    newPlayerName: string,
+    pasteText: string,
+    rentalCode: string
+  ): Promise<string | null> => {
+    const trimmedName = newPlayerName.trim();
+    if (!trimmedName) {
+      return 'Informe um nome para identificar o time.';
+    }
+
+    if (trimmedName.toLowerCase() !== oldPlayerName.toLowerCase()) {
+      if (teams.some(t => t.player_name.toLowerCase() === trimmedName.toLowerCase())) {
+        return `Já existe um time com o nome "${trimmedName}".`;
+      }
+    }
+
+    const parsedTeam = parsePokepaste(pasteText);
+    if (parsedTeam.length !== 6) {
+      return `Cole um Pokepaste com 6 Pokemon. Encontrei ${parsedTeam.length}.`;
+    }
+
+    const existingTeam = teams.find(t => t.player_name === oldPlayerName);
+    const updatedTeam: TeamData = {
+      ...existingTeam,
+      player_name: trimmedName,
+      team: parsedTeam,
+      rental_code: rentalCode.trim() ? rentalCode.trim() : undefined,
+    };
+
+    const nextTeams = teams.map(t => (t.player_name === oldPlayerName ? updatedTeam : t));
+    setTeams(nextTeams);
+    setViewingTeam(updatedTeam);
+
+    if (oldPlayerName !== trimmedName) {
+      setSelectedTeams(prev => prev.map(name => (name === oldPlayerName ? trimmedName : name)));
+      if (teamA === oldPlayerName) setTeamA(trimmedName);
+      if (teamB === oldPlayerName) setTeamB(trimmedName);
+      setExcludedTeamNames(prev => prev.map(name => (name === oldPlayerName ? trimmedName : name)));
+    }
+
+    try {
+      const response = await fetch('/api/teams', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanTeamsForJson(nextTeams)),
+      });
+      if (!response.ok) {
+        throw new Error('Não foi possível sincronizar as alterações com o servidor.');
+      }
+    } catch {
+      console.warn('Não foi possível sincronizar o time atualizado com o servidor.');
     }
 
     return null; // success
@@ -484,12 +533,6 @@ function App() {
   const [compareReferenceTeam, setCompareReferenceTeam] = useState<string>('');
 
 
-  const averageAnalysisData = useMemo(() => {
-    const selected = [averageTeamA, averageTeamB].filter(Boolean);
-    if (!showAverageModal || selected.length === 0) return [];
-    return calculateAverageBaseCosts(activeTeams, selected, pokemonCopies);
-  }, [activeTeams, averageTeamA, averageTeamB, showAverageModal, pokemonCopies]);
-
   const totalHomeCount = useMemo(() => {
     return activeTeams.reduce((sum, t) => sum + (t.home_count ?? 0), 0);
   }, [activeTeams]);
@@ -499,16 +542,13 @@ function App() {
       <header className="flex shrink-0 justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-800">
         <h1 className="text-xl font-bold text-gradient tracking-tight">VGC Roster Architect</h1>
         <div className="flex gap-2 shrink-0">
-          <button onClick={() => setShowAverageModal(true)} className="bg-cyan-600 hover:bg-cyan-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all">
-            Média Base
-          </button>
-          <button onClick={() => setShowCompareModal(true)} className="bg-pink-600 hover:bg-pink-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all">
+          <button onClick={() => setShowCompareModal(true)} className="bg-pink-600 hover:bg-pink-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
             ⚖️ Comparar Times
           </button>
-          <button onClick={() => setShowAnalysisModal(true)} className="bg-amber-600 hover:bg-amber-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all">
+          <button onClick={() => setShowAnalysisModal(true)} className="bg-amber-600 hover:bg-amber-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
             📊 Frequência
           </button>
-          <button onClick={() => setShowAddModal(true)} className="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all">
+          <button onClick={() => setShowAddModal(true)} className="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
             + Criar Time
           </button>
         </div>
@@ -1050,16 +1090,6 @@ function App() {
         setPokemonCopies={setPokemonCopies}
       />
 
-      <AverageBaseCostsModal
-        isOpen={showAverageModal}
-        onClose={() => setShowAverageModal(false)}
-        activeTeams={activeTeams}
-        averageTeamA={averageTeamA}
-        averageTeamB={averageTeamB}
-        setAverageTeamA={setAverageTeamA}
-        setAverageTeamB={setAverageTeamB}
-        averageAnalysisData={averageAnalysisData}
-      />
 
       <CompareTeamsModal
         isOpen={showCompareModal}
@@ -1076,6 +1106,7 @@ function App() {
         viewingTeam={viewingTeam}
         onClose={() => setViewingTeam(null)}
         deleteTeam={deleteTeam}
+        onUpdateTeam={handleUpdateTeam}
       />
 
       {activeTooltip && (() => {

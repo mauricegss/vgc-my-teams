@@ -68,4 +68,7 @@ const jsonWriterPlugin = (): Plugin => ({
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [jsonWriterPlugin(), react(), tailwindcss()],
+  server: {
+    port: 5173,
+  },
 })
