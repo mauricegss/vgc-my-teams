@@ -1140,7 +1140,7 @@
             }
         ],
         "rental_code": "K812FV6JJ4",
-        "home_count": 4
+        "home_count": 5
     },
     {
         "player_name": "pokeaimMD",
@@ -1266,6 +1266,7 @@
                 "nature": "Adamant"
             }
         ],
-        "rental_code": "XUX1V4N2XN"
+        "rental_code": "XUX1V4N2XN",
+        "home_count": 2
     }
 ]
