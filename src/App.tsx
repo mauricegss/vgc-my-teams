@@ -27,9 +27,41 @@ function App() {
     y: number;
   } | null>(null);
 
-  const [teams, setTeams] = useState<TeamData[]>(() => {
-    return Array.isArray(rawData) ? rawData : (rawData as { default?: TeamData[] }).default || [];
-  });
+  const [teams, setTeams] = useState<TeamData[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/api/teams')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch from API');
+        return res.json();
+      })
+      .then(data => {
+        if (data && Array.isArray(data) && data.length > 0) {
+          setTeams(data);
+        } else {
+          // Fallback to local rawData
+          const local = Array.isArray(rawData) ? rawData : (rawData as { default?: TeamData[] }).default || [];
+          setTeams(local);
+          // If the DB is empty but we have local data, automatically seed the DB
+          if (local.length > 0) {
+            fetch('/api/teams', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(local)
+            }).catch(() => {});
+          }
+        }
+      })
+      .catch(err => {
+        console.warn('API error, falling back to local file.', err);
+        const local = Array.isArray(rawData) ? rawData : (rawData as { default?: TeamData[] }).default || [];
+        setTeams(local);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }, []);
 
 
   // Selected Combo State
@@ -536,6 +568,15 @@ function App() {
   const totalHomeCount = useMemo(() => {
     return activeTeams.reduce((sum, t) => sum + (t.home_count ?? 0), 0);
   }, [activeTeams]);
+
+  if (isLoading) {
+    return (
+      <div className="h-screen w-screen flex flex-col items-center justify-center bg-slate-950 text-slate-300 gap-4">
+        <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+        <p className="font-bold text-sm tracking-widest uppercase text-indigo-400">Sincronizando com a Nuvem...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="h-screen p-2 sm:p-4 max-w-350 mx-auto flex flex-col gap-4 overflow-hidden">
