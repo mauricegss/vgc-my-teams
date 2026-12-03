@@ -1,7 +1,19 @@
 import { useState, useMemo, useEffect } from 'react';
 import rawData from '../dados-completos.json';
 import type { TeamData, Pokemon } from './types';
-import { findIsolatedTeams, calculateTeamTransitionCost, parsePokepaste, displayNatureName, countPokemonVariations, calculateComboTotalVp, getPokemonSharingMode } from './utils';
+import {
+  findIsolatedTeams,
+  calculateTeamTransitionCost,
+  parsePokepaste,
+  displayNatureName,
+  countPokemonVariations,
+  calculateComboTotalVp,
+  getPokemonSharingMode,
+  ensureTeamIds,
+  migrateStoredTeamIds,
+  buildTeamLabels,
+  generateTeamId,
+} from './utils';
 
 // Import refactored components
 import PokemonIcon from './components/PokemonIcon';
@@ -18,6 +30,22 @@ const normalizeSelectedTeamSlots = (value: unknown) => {
   return [0, 1, 2].map(index => typeof slots[index] === 'string' ? slots[index] : '');
 };
 
+const cleanTeamsForJson = (teamsToExport: TeamData[]) => (
+  teamsToExport.map(teamData => ({
+    id: teamData.id,
+    player_name: teamData.player_name,
+    team: teamData.team,
+    ...(teamData.rental_code ? { rental_code: teamData.rental_code } : {}),
+    ...(teamData.home_count !== undefined ? { home_count: teamData.home_count } : {}),
+  }))
+);
+
+// Dados locais de fallback (o JSON não tem ids; ensureTeamIds os gera)
+const getLocalTeams = (): TeamData[] => {
+  const local = Array.isArray(rawData) ? rawData : (rawData as { default?: TeamData[] }).default || [];
+  return local as unknown as TeamData[];
+};
+
 function App() {
   const [activeTooltip, setActiveTooltip] = useState<{
     name: string;
@@ -30,39 +58,7 @@ function App() {
   const [teams, setTeams] = useState<TeamData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    fetch('/api/teams')
-      .then(res => {
-        if (!res.ok) throw new Error('Failed to fetch from API');
-        return res.json();
-      })
-      .then(data => {
-        if (data && Array.isArray(data) && data.length > 0) {
-          setTeams(data);
-        } else {
-          // Fallback to local rawData
-          const local = Array.isArray(rawData) ? rawData : (rawData as { default?: TeamData[] }).default || [];
-          setTeams(local);
-          // If the DB is empty but we have local data, automatically seed the DB
-          if (local.length > 0) {
-            fetch('/api/teams', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(local)
-            }).catch(() => {});
-          }
-        }
-      })
-      .catch(err => {
-        console.warn('API error, falling back to local file.', err);
-        const local = Array.isArray(rawData) ? rawData : (rawData as { default?: TeamData[] }).default || [];
-        setTeams(local);
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  }, []);
-
+  const teamLabels = useMemo(() => buildTeamLabels(teams), [teams]);
 
   // Selected Combo State
   const [selectedTeams, setSelectedTeams] = useState<string[]>(() => {
@@ -84,11 +80,9 @@ function App() {
   });
 
   const [showCompareModal, setShowCompareModal] = useState(false);
-  const [teamA, setTeamA] = useState<string>('');
-  const [teamB, setTeamB] = useState<string>('');
   const [viewingTeam, setViewingTeam] = useState<TeamData | null>(null);
 
-  const [excludedTeamNames, setExcludedTeamNames] = useState<string[]>(() => {
+  const [excludedTeamIds, setExcludedTeamIds] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem('vgc_excluded_teams') || '[]');
     } catch {
@@ -96,19 +90,80 @@ function App() {
     }
   });
 
-  const toggleExcludeTeam = (teamName: string) => {
-    setExcludedTeamNames(prev => {
-      const isExcluded = prev.includes(teamName);
+  const toggleExcludeTeam = (teamId: string) => {
+    setExcludedTeamIds(prev => {
+      const isExcluded = prev.includes(teamId);
       if (isExcluded) {
-        return prev.filter(name => name !== teamName);
+        return prev.filter(id => id !== teamId);
       } else {
-        setSelectedTeams(prevSel => prevSel.map(name => name === teamName ? '' : name));
-        if (teamA === teamName) setTeamA('');
-        if (teamB === teamName) setTeamB('');
-        return [...prev, teamName];
+        setSelectedTeams(prevSel => prevSel.map(id => id === teamId ? '' : id));
+        return [...prev, teamId];
       }
     });
   };
+
+  useEffect(() => {
+    // Times são identificados pelo id; ids antigos (gravados por nome) são migrados
+    const applyLoadedTeams = (loaded: TeamData[]) => {
+      setTeams(loaded);
+      try {
+        const rawSelected = JSON.parse(localStorage.getItem('vgc_selected_combo_teams') || '["", "", ""]');
+        const migrated = migrateStoredTeamIds(Array.isArray(rawSelected) ? rawSelected : [], loaded);
+        setSelectedTeams(normalizeSelectedTeamSlots(migrated));
+      } catch {
+        // mantém a seleção atual se o storage estiver corrompido
+      }
+      try {
+        const rawExcluded = JSON.parse(localStorage.getItem('vgc_excluded_teams') || '[]');
+        const migrated = migrateStoredTeamIds(Array.isArray(rawExcluded) ? rawExcluded : [], loaded);
+        setExcludedTeamIds(migrated.filter(Boolean));
+      } catch {
+        // mantém as exclusões atuais se o storage estiver corrompido
+      }
+    };
+
+    fetch('/api/teams')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch from API');
+        return res.json();
+      })
+      .then(data => {
+        if (data && Array.isArray(data) && data.length > 0) {
+          const { teams: withIds, changed } = ensureTeamIds(data);
+          applyLoadedTeams(withIds);
+          // Persiste os ids gerados para dados antigos sem id
+          if (changed) {
+            fetch('/api/teams', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(cleanTeamsForJson(withIds)),
+            }).catch(() => {});
+          }
+        } else {
+          // Fallback to local rawData
+          const local = getLocalTeams();
+          const { teams: withIds } = ensureTeamIds(local);
+          applyLoadedTeams(withIds);
+          // If the DB is empty but we have local data, automatically seed the DB
+          if (withIds.length > 0) {
+            fetch('/api/teams', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(cleanTeamsForJson(withIds)),
+            }).catch(() => {});
+          }
+        }
+      })
+      .catch(err => {
+        console.warn('API error, falling back to local file.', err);
+        const local = getLocalTeams();
+        const { teams: withIds } = ensureTeamIds(local);
+        applyLoadedTeams(withIds);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }, []);
 
   useEffect(() => {
     // Clean up deprecated and unused storage keys to prevent synchronization desync with the JSON file
@@ -122,34 +177,25 @@ function App() {
   }, [pokemonCopies]);
 
   useEffect(() => {
-    localStorage.setItem('vgc_excluded_teams', JSON.stringify(excludedTeamNames));
-  }, [excludedTeamNames]);
+    localStorage.setItem('vgc_excluded_teams', JSON.stringify(excludedTeamIds));
+  }, [excludedTeamIds]);
 
   useEffect(() => {
     localStorage.setItem('vgc_selected_combo_teams', JSON.stringify(selectedTeams));
   }, [selectedTeams]);
 
-  const cleanTeamsForJson = (teamsToExport: TeamData[]) => (
-    teamsToExport.map(teamData => ({
-      player_name: teamData.player_name,
-      team: teamData.team,
-      ...(teamData.rental_code ? { rental_code: teamData.rental_code } : {}),
-      ...(teamData.home_count !== undefined ? { home_count: teamData.home_count } : {}),
-    }))
-  );
-
-
-  const deleteTeam = async (playerName: string) => {
-    if (!window.confirm(`Tem certeza de que deseja excluir permanentemente o time de "${playerName}"?`)) {
+  const deleteTeam = async (teamId: string) => {
+    const target = teams.find(t => t.id === teamId);
+    if (!target) return;
+    const label = teamLabels.get(teamId) || target.player_name;
+    if (!window.confirm(`Tem certeza de que deseja excluir permanentemente o time "${label}"?`)) {
       return;
     }
-    const nextTeams = teams.filter(t => t.player_name !== playerName);
+    const nextTeams = teams.filter(t => t.id !== teamId);
 
     setTeams(nextTeams);
     setViewingTeam(null);
-    setSelectedTeams(prev => prev.map(name => name === playerName ? '' : name));
-    if (teamA === playerName) setTeamA('');
-    if (teamB === playerName) setTeamB('');
+    setSelectedTeams(prev => prev.map(id => id === teamId ? '' : id));
 
     try {
       await fetch('/api/teams', {
@@ -162,9 +208,9 @@ function App() {
     }
   };
 
-  const updateTeamHomeCount = async (playerName: string, count: number) => {
-    const nextTeams = teams.map(t => 
-      t.player_name === playerName ? { ...t, home_count: count } : t
+  const updateTeamHomeCount = async (teamId: string, count: number) => {
+    const nextTeams = teams.map(t =>
+      t.id === teamId ? { ...t, home_count: count } : t
     );
     setTeams(nextTeams);
     try {
@@ -185,6 +231,7 @@ function App() {
     }
 
     const newTeam: TeamData = {
+      id: generateTeamId(),
       player_name: playerName,
       team: parsedTeam,
     };
@@ -212,7 +259,7 @@ function App() {
   };
 
   const handleUpdateTeam = async (
-    oldPlayerName: string,
+    teamId: string,
     newPlayerName: string,
     pasteText: string,
     rentalCode: string
@@ -222,18 +269,16 @@ function App() {
       return 'Informe um nome para identificar o time.';
     }
 
-    if (trimmedName.toLowerCase() !== oldPlayerName.toLowerCase()) {
-      if (teams.some(t => t.player_name.toLowerCase() === trimmedName.toLowerCase())) {
-        return `Já existe um time com o nome "${trimmedName}".`;
-      }
-    }
-
     const parsedTeam = parsePokepaste(pasteText);
     if (parsedTeam.length !== 6) {
       return `Cole um Pokepaste com 6 Pokemon. Encontrei ${parsedTeam.length}.`;
     }
 
-    const existingTeam = teams.find(t => t.player_name === oldPlayerName);
+    const existingTeam = teams.find(t => t.id === teamId);
+    if (!existingTeam) {
+      return 'Time não encontrado.';
+    }
+
     const updatedTeam: TeamData = {
       ...existingTeam,
       player_name: trimmedName,
@@ -241,16 +286,9 @@ function App() {
       rental_code: rentalCode.trim() ? rentalCode.trim() : undefined,
     };
 
-    const nextTeams = teams.map(t => (t.player_name === oldPlayerName ? updatedTeam : t));
+    const nextTeams = teams.map(t => (t.id === teamId ? updatedTeam : t));
     setTeams(nextTeams);
     setViewingTeam(updatedTeam);
-
-    if (oldPlayerName !== trimmedName) {
-      setSelectedTeams(prev => prev.map(name => (name === oldPlayerName ? trimmedName : name)));
-      if (teamA === oldPlayerName) setTeamA(trimmedName);
-      if (teamB === oldPlayerName) setTeamB(trimmedName);
-      setExcludedTeamNames(prev => prev.map(name => (name === oldPlayerName ? trimmedName : name)));
-    }
 
     try {
       const response = await fetch('/api/teams', {
@@ -270,13 +308,13 @@ function App() {
 
   // Computed data
   const activeTeams = useMemo(() => {
-    return teams.filter(t => !excludedTeamNames.includes(t.player_name));
-  }, [teams, excludedTeamNames]);
+    return teams.filter(t => !excludedTeamIds.includes(t.id));
+  }, [teams, excludedTeamIds]);
 
   const isolatedTeams = useMemo(() => findIsolatedTeams(activeTeams, pokemonCopies), [activeTeams, pokemonCopies]);
 
   const nonIsolatedTeams = useMemo(() => {
-    return activeTeams.filter(t => !isolatedTeams.some(iso => iso.player_name === t.player_name));
+    return activeTeams.filter(t => !isolatedTeams.some(iso => iso.id === t.id));
   }, [activeTeams, isolatedTeams]);
 
   // Slots selection options (cascading)
@@ -285,27 +323,27 @@ function App() {
   }, [activeTeams]);
 
   const slot2Options = useMemo(() => {
-    const t1Name = selectedTeams[0];
-    const t3Name = selectedTeams[2];
-    if (!t1Name) return [];
-    const t1 = activeTeams.find(t => t.player_name === t1Name);
+    const t1Id = selectedTeams[0];
+    const t3Id = selectedTeams[2];
+    if (!t1Id) return [];
+    const t1 = activeTeams.find(t => t.id === t1Id);
     if (!t1) return [];
 
     return activeTeams.filter(t => {
-      if (t.player_name === t1Name || t.player_name === t3Name) return false;
+      if (t.id === t1Id || t.id === t3Id) return false;
       // Must be compatible with t1 as a pair
       if (calculateComboTotalVp([t1, t], pokemonCopies) > 30) return false;
 
-      if (t3Name) {
-        const t3 = activeTeams.find(x => x.player_name === t3Name);
+      if (t3Id) {
+        const t3 = activeTeams.find(x => x.id === t3Id);
         if (!t3) return false;
         // The three selected teams must form a compatible combo together
         return calculateComboTotalVp([t1, t, t3], pokemonCopies) <= 30;
       } else {
         // Must have at least one valid partner for Slot 3 in activeTeams
         return activeTeams.some(other =>
-          other.player_name !== t1Name &&
-          other.player_name !== t.player_name &&
+          other.id !== t1Id &&
+          other.id !== t.id &&
           calculateComboTotalVp([t1, t, other], pokemonCopies) <= 30
         );
       }
@@ -313,27 +351,27 @@ function App() {
   }, [activeTeams, selectedTeams, pokemonCopies]);
 
   const slot3Options = useMemo(() => {
-    const t1Name = selectedTeams[0];
-    const t2Name = selectedTeams[1];
-    if (!t1Name) return [];
-    const t1 = activeTeams.find(t => t.player_name === t1Name);
+    const t1Id = selectedTeams[0];
+    const t2Id = selectedTeams[1];
+    if (!t1Id) return [];
+    const t1 = activeTeams.find(t => t.id === t1Id);
     if (!t1) return [];
 
     return activeTeams.filter(t => {
-      if (t.player_name === t1Name || t.player_name === t2Name) return false;
+      if (t.id === t1Id || t.id === t2Id) return false;
       // Must be compatible with t1 as a pair
       if (calculateComboTotalVp([t1, t], pokemonCopies) > 30) return false;
 
-      if (t2Name) {
-        const t2 = activeTeams.find(x => x.player_name === t2Name);
+      if (t2Id) {
+        const t2 = activeTeams.find(x => x.id === t2Id);
         if (!t2) return false;
         // The three selected teams must form a compatible combo together
         return calculateComboTotalVp([t1, t2, t], pokemonCopies) <= 30;
       } else {
         // Must have at least one valid partner for Slot 2 in activeTeams
         return activeTeams.some(other =>
-          other.player_name !== t1Name &&
-          other.player_name !== t.player_name &&
+          other.id !== t1Id &&
+          other.id !== t.id &&
           calculateComboTotalVp([t1, other, t], pokemonCopies) <= 30
         );
       }
@@ -341,30 +379,30 @@ function App() {
   }, [activeTeams, selectedTeams, pokemonCopies]);
 
   const nonIsolatedSlot2Options = useMemo(() => {
-    return slot2Options.filter(t => !isolatedTeams.some(iso => iso.player_name === t.player_name));
+    return slot2Options.filter(t => !isolatedTeams.some(iso => iso.id === t.id));
   }, [slot2Options, isolatedTeams]);
 
   const nonIsolatedSlot3Options = useMemo(() => {
-    return slot3Options.filter(t => !isolatedTeams.some(iso => iso.player_name === t.player_name));
+    return slot3Options.filter(t => !isolatedTeams.some(iso => iso.id === t.id));
   }, [slot3Options, isolatedTeams]);
 
   const possibleFourthTeams = useMemo(() => {
-    const t1Name = selectedTeams[0];
-    const t2Name = selectedTeams[1];
-    const t3Name = selectedTeams[2];
+    const t1Id = selectedTeams[0];
+    const t2Id = selectedTeams[1];
+    const t3Id = selectedTeams[2];
 
     // Need all 3 slots selected to make a replacement analysis meaningful
-    if (!t1Name || !t2Name || !t3Name) return [];
+    if (!t1Id || !t2Id || !t3Id) return [];
 
-    const t1 = activeTeams.find(t => t.player_name === t1Name);
-    const t2 = activeTeams.find(t => t.player_name === t2Name);
-    const t3 = activeTeams.find(t => t.player_name === t3Name);
+    const t1 = activeTeams.find(t => t.id === t1Id);
+    const t2 = activeTeams.find(t => t.id === t2Id);
+    const t3 = activeTeams.find(t => t.id === t3Id);
 
     const candidates = activeTeams.filter(t =>
-      t.player_name !== t1Name &&
-      t.player_name !== t2Name &&
-      t.player_name !== t3Name &&
-      !isolatedTeams.some(iso => iso.player_name === t.player_name)
+      t.id !== t1Id &&
+      t.id !== t2Id &&
+      t.id !== t3Id &&
+      !isolatedTeams.some(iso => iso.id === t.id)
     );
 
     const list: {
@@ -418,18 +456,18 @@ function App() {
     return list;
   }, [selectedTeams, activeTeams, pokemonCopies, isolatedTeams]);
 
-  const handleSlotChange = (index: number, name: string) => {
+  const handleSlotChange = (index: number, teamId: string) => {
     setSelectedTeams(prev => {
       const next = [...prev];
-      next[index] = name;
+      next[index] = teamId;
       if (index === 0) {
         next[1] = '';
         next[2] = '';
       } else {
         // Check if the overall combo is compatible, if not, clear the other slot
-        const t1 = activeTeams.find(t => t.player_name === next[0]);
-        const t2 = activeTeams.find(t => t.player_name === next[1]);
-        const t3 = activeTeams.find(t => t.player_name === next[2]);
+        const t1 = activeTeams.find(t => t.id === next[0]);
+        const t2 = activeTeams.find(t => t.id === next[1]);
+        const t3 = activeTeams.find(t => t.id === next[2]);
         if (t1 && t2 && t3) {
           const isComp = calculateComboTotalVp([t1, t2, t3], pokemonCopies) <= 30;
           if (!isComp) {
@@ -457,7 +495,7 @@ function App() {
 
   const selectedComboTeams = useMemo(() => {
     return selectedTeams
-      .map(name => activeTeams.find(t => t.player_name === name))
+      .map(id => activeTeams.find(t => t.id === id))
       .filter((t): t is TeamData => !!t);
   }, [selectedTeams, activeTeams]);
 
@@ -469,16 +507,16 @@ function App() {
 
 
   const possiblePairsForSelectedTeam = useMemo(() => {
-    const t1Name = selectedTeams[0];
-    if (!t1Name) return [];
+    const t1Id = selectedTeams[0];
+    if (!t1Id) return [];
 
     // If t1 itself is isolated, return no pairs
-    if (isolatedTeams.some(iso => iso.player_name === t1Name)) return [];
+    if (isolatedTeams.some(iso => iso.id === t1Id)) return [];
 
-    const t1 = activeTeams.find(t => t.player_name === t1Name);
+    const t1 = activeTeams.find(t => t.id === t1Id);
     if (!t1) return [];
 
-    const candidates = nonIsolatedTeams.filter(t => t.player_name !== t1Name && calculateComboTotalVp([t1, t], pokemonCopies) <= 30);
+    const candidates = nonIsolatedTeams.filter(t => t.id !== t1Id && calculateComboTotalVp([t1, t], pokemonCopies) <= 30);
 
     const pairs: { teamA: TeamData; teamB: TeamData | null; totalVp: number }[] = [];
     const matchedCandidates = new Set<string>();
@@ -490,15 +528,15 @@ function App() {
         const totalVp = calculateComboTotalVp([t1, tA, tB], pokemonCopies);
         if (totalVp <= 30) {
           pairs.push({ teamA: tA, teamB: tB, totalVp });
-          matchedCandidates.add(tA.player_name);
-          matchedCandidates.add(tB.player_name);
+          matchedCandidates.add(tA.id);
+          matchedCandidates.add(tB.id);
         }
       }
     }
 
     // Add candidates that don't have any compatible pair among candidates
     candidates.forEach(t => {
-      if (!matchedCandidates.has(t.player_name)) {
+      if (!matchedCandidates.has(t.id)) {
         const totalVp = calculateComboTotalVp([t1, t], pokemonCopies);
         if (totalVp <= 30) {
           pairs.push({ teamA: t, teamB: null, totalVp });
@@ -511,19 +549,19 @@ function App() {
 
   const orderedTeams = useMemo(() => {
     return [...teams].sort((a, b) => {
-      const aExcluded = excludedTeamNames.includes(a.player_name);
-      const bExcluded = excludedTeamNames.includes(b.player_name);
+      const aExcluded = excludedTeamIds.includes(a.id);
+      const bExcluded = excludedTeamIds.includes(b.id);
       if (aExcluded && !bExcluded) return 1;
       if (!aExcluded && bExcluded) return -1;
 
-      const aIsolated = isolatedTeams.some(iso => iso.player_name === a.player_name);
-      const bIsolated = isolatedTeams.some(iso => iso.player_name === b.player_name);
+      const aIsolated = isolatedTeams.some(iso => iso.id === a.id);
+      const bIsolated = isolatedTeams.some(iso => iso.id === b.id);
       if (aIsolated && !bIsolated) return -1;
       if (!aIsolated && bIsolated) return 1;
 
       return 0;
     });
-  }, [teams, excludedTeamNames, isolatedTeams]);
+  }, [teams, excludedTeamIds, isolatedTeams]);
 
 
 
@@ -608,12 +646,13 @@ function App() {
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 flex-1 overflow-y-auto pr-1 custom-scrollbar">
-            {orderedTeams.map((team, idx) => (
+            {orderedTeams.map((team) => (
               <TeamCardRow
-                key={`${team.player_name}-${idx}`}
+                key={team.id}
                 team={team}
-                isExcluded={excludedTeamNames.includes(team.player_name)}
-                isIsolated={isolatedTeams.some(iso => iso.player_name === team.player_name)}
+                label={teamLabels.get(team.id) || team.player_name}
+                isExcluded={excludedTeamIds.includes(team.id)}
+                isIsolated={isolatedTeams.some(iso => iso.id === team.id)}
                 toggleExcludeTeam={toggleExcludeTeam}
                 setViewingTeam={setViewingTeam}
                 setActiveTooltip={setActiveTooltip}
@@ -686,17 +725,17 @@ function App() {
                 >
                   <option value="">Selecione o Time Base...</option>
                   {slot1Options.map(t => (
-                    <option key={t.player_name} value={t.player_name}>{t.player_name}</option>
+                    <option key={t.id} value={t.id}>{teamLabels.get(t.id) || t.player_name}</option>
                   ))}
                 </select>
               ) : (
                 (() => {
-                  const team = activeTeams.find(t => t.player_name === selectedTeams[0]);
+                  const team = activeTeams.find(t => t.id === selectedTeams[0]);
                   if (!team) return null;
                   return (
                     <div className="flex items-center justify-between gap-3 bg-indigo-950/20 p-2 rounded-lg border border-indigo-900/30">
                       <div className="flex flex-col min-w-0 flex-1">
-                        <span className="font-bold text-slate-200 text-xs truncate">{team.player_name}</span>
+                        <span className="font-bold text-slate-200 text-xs truncate">{teamLabels.get(team.id) || team.player_name}</span>
                         {team.rental_code && (
                           <span className="text-[10px] text-indigo-300 font-mono bg-indigo-900/30 px-1.5 py-0.5 rounded select-all w-fit mt-1">
                             {team.rental_code}
@@ -734,21 +773,21 @@ function App() {
                   <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1 custom-scrollbar">
                     {possiblePairsForSelectedTeam.map((pair, idx) => {
                       const { teamA, teamB, totalVp } = pair;
-                      const t1 = activeTeams.find(x => x.player_name === selectedTeams[0])!;
+                      const t1 = activeTeams.find(x => x.id === selectedTeams[0])!;
                       const combo = [t1, teamA, teamB].filter((x): x is TeamData => !!x);
 
                       return (
                         <div
-                          key={`${teamA.player_name}-${teamB ? teamB.player_name : 'null'}-${idx}`}
+                          key={`${teamA.id}-${teamB ? teamB.id : 'null'}-${idx}`}
                           onClick={() => {
-                            setSelectedTeams(prev => [prev[0], teamA.player_name, teamB ? teamB.player_name : '']);
+                            setSelectedTeams(prev => [prev[0], teamA.id, teamB ? teamB.id : '']);
                           }}
                           className="bg-slate-900/70 hover:bg-slate-850 border border-slate-800/80 hover:border-indigo-500/50 rounded-lg p-2 text-left transition-all cursor-pointer flex items-center justify-between gap-3 hover:scale-[1.01] active:scale-[0.99] duration-150 group"
                         >
                           <div className="flex-1 grid grid-cols-2 gap-2 divide-x divide-slate-800/50">
                             {/* Team A (Slot 2) */}
                             <div className="flex items-center justify-between gap-2 min-w-0 pr-2">
-                              <span className="font-bold text-xs text-slate-200 truncate">{teamA.player_name}</span>
+                              <span className="font-bold text-xs text-slate-200 truncate">{teamLabels.get(teamA.id) || teamA.player_name}</span>
                               <div className="flex gap-0.5 shrink-0">
                                 {teamA.team.map((p, i) => (
                                   <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, teamA, combo)} setActiveTooltip={setActiveTooltip} />
@@ -758,7 +797,7 @@ function App() {
                             {/* Team B (Slot 3) */}
                             {teamB ? (
                               <div className="flex items-center justify-between gap-2 min-w-0 pl-2">
-                                <span className="font-bold text-xs text-slate-200 truncate">{teamB.player_name}</span>
+                                <span className="font-bold text-xs text-slate-200 truncate">{teamLabels.get(teamB.id) || teamB.player_name}</span>
                                 <div className="flex gap-0.5 shrink-0">
                                   {teamB.team.map((p, i) => (
                                     <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, teamB, combo)} setActiveTooltip={setActiveTooltip} />
@@ -824,15 +863,15 @@ function App() {
                     >
                       <option value="">Selecione o Segundo Time...</option>
                       {slot2Options.map(t => (
-                        <option key={t.player_name} value={t.player_name}>{t.player_name}</option>
+                        <option key={t.id} value={t.id}>{teamLabels.get(t.id) || t.player_name}</option>
                       ))}
                     </select>
                   )
                 ) : (
                   (() => {
-                    const team = activeTeams.find(t => t.player_name === selectedTeams[1]);
-                    const team1 = activeTeams.find(t => t.player_name === selectedTeams[0]);
-                    const team3 = activeTeams.find(t => t.player_name === selectedTeams[2]);
+                    const team = activeTeams.find(t => t.id === selectedTeams[1]);
+                    const team1 = activeTeams.find(t => t.id === selectedTeams[0]);
+                    const team3 = activeTeams.find(t => t.id === selectedTeams[2]);
                     if (!team || !team1) return null;
                     const transitionCost1 = calculateTeamTransitionCost(team1, team, pokemonCopies).vpCost;
                     const transitionCost3 = team3 ? calculateTeamTransitionCost(team3, team, pokemonCopies).vpCost : null;
@@ -840,7 +879,7 @@ function App() {
                       <div className="flex items-center justify-between gap-3 bg-indigo-950/20 p-2 rounded-lg border border-indigo-900/30">
                         <div className="flex flex-col min-w-0 flex-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-bold text-slate-200 text-xs truncate">{team.player_name}</span>
+                            <span className="font-bold text-slate-200 text-xs truncate">{teamLabels.get(team.id) || team.player_name}</span>
                             <span className="text-[9px] text-emerald-450 bg-emerald-950/30 border border-emerald-900/40 px-1.5 py-0.2 rounded font-semibold shrink-0">
                               +{transitionCost1} VP (Slot 1)
                             </span>
@@ -887,8 +926,8 @@ function App() {
                 ) : (
                   <div className="flex gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
                     {nonIsolatedSlot2Options.map(t => {
-                      const t1 = activeTeams.find(x => x.player_name === selectedTeams[0])!;
-                      const t3 = activeTeams.find(x => x.player_name === selectedTeams[2])!;
+                      const t1 = activeTeams.find(x => x.id === selectedTeams[0])!;
+                      const t3 = activeTeams.find(x => x.id === selectedTeams[2])!;
                       const cost1 = calculateTeamTransitionCost(t1, t, pokemonCopies).vpCost;
                       const cost3 = calculateTeamTransitionCost(t3, t, pokemonCopies).vpCost;
                       const estimatedTotal = calculateComboTotalVp([t1, t, t3], pokemonCopies);
@@ -898,11 +937,11 @@ function App() {
                       return (
                         <button
                           type="button"
-                          key={t.player_name}
-                          onClick={() => handleSlotChange(1, t.player_name)}
+                          key={t.id}
+                          onClick={() => handleSlotChange(1, t.id)}
                           className="bg-slate-900/70 hover:bg-slate-855 border border-slate-800/80 hover:border-indigo-500/50 rounded-lg p-2 text-left transition-all shrink-0 cursor-pointer flex flex-col gap-1 w-52 hover:scale-[1.02] active:scale-95 duration-200"
                         >
-                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{t.player_name}</span>
+                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{teamLabels.get(t.id) || t.player_name}</span>
                           <div className="flex items-center justify-between gap-1 w-full">
                             <span className="text-[9px] text-purple-400 bg-purple-950/30 border border-purple-900/40 px-1.5 py-0.2 rounded font-bold shrink-0">
                               {estimatedTotal} VP
@@ -944,8 +983,8 @@ function App() {
                 ) : (
                   <div className="flex gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
                     {nonIsolatedSlot3Options.map(t => {
-                      const t1 = activeTeams.find(x => x.player_name === selectedTeams[0])!;
-                      const t2 = activeTeams.find(x => x.player_name === selectedTeams[1])!;
+                      const t1 = activeTeams.find(x => x.id === selectedTeams[0])!;
+                      const t2 = activeTeams.find(x => x.id === selectedTeams[1])!;
                       const cost1 = calculateTeamTransitionCost(t1, t, pokemonCopies).vpCost;
                       const cost2 = calculateTeamTransitionCost(t2, t, pokemonCopies).vpCost;
                       const estimatedTotal = calculateComboTotalVp([t1, t2, t], pokemonCopies);
@@ -955,11 +994,11 @@ function App() {
                       return (
                         <button
                           type="button"
-                          key={t.player_name}
-                          onClick={() => handleSlotChange(2, t.player_name)}
+                          key={t.id}
+                          onClick={() => handleSlotChange(2, t.id)}
                           className="bg-slate-900/70 hover:bg-slate-855 border border-slate-800/80 hover:border-indigo-500/50 rounded-lg p-2 text-left transition-all shrink-0 cursor-pointer flex flex-col gap-1 w-52 hover:scale-[1.02] active:scale-95 duration-200"
                         >
-                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{t.player_name}</span>
+                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{teamLabels.get(t.id) || t.player_name}</span>
                           <div className="flex items-center justify-between gap-1 w-full">
                             <span className="text-[9px] text-purple-400 bg-purple-950/30 border border-purple-900/40 px-1.5 py-0.2 rounded font-bold shrink-0">
                               {estimatedTotal} VP
@@ -1018,15 +1057,15 @@ function App() {
                     >
                       <option value="">Selecione o Terceiro Time...</option>
                       {slot3Options.map(t => (
-                        <option key={t.player_name} value={t.player_name}>{t.player_name}</option>
+                        <option key={t.id} value={t.id}>{teamLabels.get(t.id) || t.player_name}</option>
                       ))}
                     </select>
                   )
                 ) : (
                   (() => {
-                    const team = activeTeams.find(t => t.player_name === selectedTeams[2]);
-                    const team1 = activeTeams.find(t => t.player_name === selectedTeams[0]);
-                    const team2 = activeTeams.find(t => t.player_name === selectedTeams[1]);
+                    const team = activeTeams.find(t => t.id === selectedTeams[2]);
+                    const team1 = activeTeams.find(t => t.id === selectedTeams[0]);
+                    const team2 = activeTeams.find(t => t.id === selectedTeams[1]);
                     if (!team || !team1) return null;
                     const transitionCost1 = calculateTeamTransitionCost(team1, team, pokemonCopies).vpCost;
                     const transitionCost2 = team2 ? calculateTeamTransitionCost(team2, team, pokemonCopies).vpCost : null;
@@ -1034,7 +1073,7 @@ function App() {
                       <div className="flex items-center justify-between gap-3 bg-indigo-950/20 p-2 rounded-lg border border-indigo-900/30">
                         <div className="flex flex-col min-w-0 flex-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-bold text-slate-200 text-xs truncate">{team.player_name}</span>
+                            <span className="font-bold text-slate-200 text-xs truncate">{teamLabels.get(team.id) || team.player_name}</span>
                             <span className="text-[9px] text-indigo-300 bg-indigo-950/40 border border-indigo-900/40 px-1.5 py-0.2 rounded shrink-0">
                               +{transitionCost1} VP (Slot 1)
                             </span>
@@ -1080,13 +1119,13 @@ function App() {
                   </div>
                 ) : (
                   <div className="flex gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
-                    {possibleFourthTeams.map((item, idx) => {
+                    {possibleFourthTeams.map((item) => {
                       return (
                         <div
-                          key={`${item.team.player_name}-${idx}`}
+                          key={item.team.id}
                           className="bg-slate-900/70 border border-slate-800/80 rounded-lg p-2 text-left flex flex-col gap-1 w-50 shrink-0 select-none"
                         >
-                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{item.team.player_name}</span>
+                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{teamLabels.get(item.team.id) || item.team.player_name}</span>
                           <div className="flex items-center justify-between gap-1 w-full">
                             <div className="flex gap-0.5 shrink-0 opacity-80">
                               {item.team.team.map((p, i) => (

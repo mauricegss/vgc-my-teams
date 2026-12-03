@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
 import type { TeamData, Pokemon } from '../types';
-import { getPokeIcon, displayNatureName, calculatePokemonTransitionCost, getNatureStatModifiers } from '../utils';
+import { getPokeIcon, displayNatureName, calculatePokemonTransitionCost, getNatureStatModifiers, buildTeamLabels } from '../utils';
 
 interface CompareBuildCardProps {
   team: TeamData;
+  label: string;
   poke: Pokemon;
   isReference: boolean;
   onSetReference: () => void;
@@ -12,6 +13,7 @@ interface CompareBuildCardProps {
 
 const CompareBuildCard = ({
   team,
+  label,
   poke,
   isReference,
   onSetReference,
@@ -46,7 +48,7 @@ const CompareBuildCard = ({
           />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-xs text-slate-100 truncate">{team.player_name}</span>
+              <span className="font-bold text-xs text-slate-100 truncate" title={label}>{label}</span>
               {team.rental_code && (
                 <span className="text-[9px] text-indigo-300 font-mono bg-indigo-900/30 px-1 py-0.2 rounded select-all truncate">
                   {team.rental_code}
@@ -213,7 +215,7 @@ const CompareTeamsModal = ({
     if (compareReferenceTeam) return compareReferenceTeam;
     if (!activeComparePokemon) return '';
     const firstTeam = activeTeams.find(t => t.team.some(p => p.name === activeComparePokemon));
-    return firstTeam ? firstTeam.player_name : '';
+    return firstTeam ? firstTeam.id : '';
   }, [compareReferenceTeam, activeComparePokemon, activeTeams]);
 
   const teamsWithComparePokemon = useMemo(() => {
@@ -221,13 +223,15 @@ const CompareTeamsModal = ({
     return activeTeams.filter(t => t.team.some(p => p.name === activeComparePokemon));
   }, [activeTeams, activeComparePokemon]);
 
+  const teamLabels = useMemo(() => buildTeamLabels(activeTeams), [activeTeams]);
+
   if (!isOpen) return null;
 
   const builds = teamsWithComparePokemon.map(t => {
     const poke = t.team.find(p => p.name === activeComparePokemon)!;
     return { team: t, poke };
   });
-  const refBuild = builds.find(b => b.team.player_name === activeReferenceTeam);
+  const refBuild = builds.find(b => b.team.id === activeReferenceTeam);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
@@ -268,7 +272,7 @@ const CompareTeamsModal = ({
           {refBuild && (
             <div className="flex items-center gap-1.5 shrink-0 bg-pink-950/30 border border-pink-700/40 rounded-lg px-2.5 py-1">
               <span className="text-[10px] text-pink-400 font-bold uppercase">Ref:</span>
-              <span className="text-xs text-slate-200 font-semibold">{refBuild.team.player_name}</span>
+              <span className="text-xs text-slate-200 font-semibold">{refBuild ? (teamLabels.get(refBuild.team.id) || refBuild.team.player_name) : ''}</span>
             </div>
           )}
 
@@ -293,11 +297,12 @@ const CompareTeamsModal = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {builds.map(({ team, poke }) => (
                 <CompareBuildCard
-                  key={team.player_name}
+                  key={team.id}
                   team={team}
+                  label={teamLabels.get(team.id) || team.player_name}
                   poke={poke}
-                  isReference={team.player_name === activeReferenceTeam}
-                  onSetReference={() => setCompareReferenceTeam(team.player_name)}
+                  isReference={team.id === activeReferenceTeam}
+                  onSetReference={() => setCompareReferenceTeam(team.id)}
                   refPoke={refBuild?.poke}
                 />
               ))}

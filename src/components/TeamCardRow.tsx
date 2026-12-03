@@ -4,9 +4,10 @@ import PokemonIcon from './PokemonIcon';
 
 interface TeamCardRowProps {
   team: TeamData;
+  label: string;
   isExcluded: boolean;
   isIsolated: boolean;
-  toggleExcludeTeam: (name: string) => void;
+  toggleExcludeTeam: (teamId: string) => void;
   setViewingTeam: (team: TeamData) => void;
   setActiveTooltip: React.Dispatch<React.SetStateAction<{
     name: string;
@@ -15,11 +16,12 @@ interface TeamCardRowProps {
     x: number;
     y: number;
   } | null>>;
-  updateTeamHomeCount: (name: string, count: number) => void;
+  updateTeamHomeCount: (teamId: string, count: number) => void;
 }
 
 const TeamCardRow = React.memo(({
   team,
+  label,
   isExcluded,
   isIsolated,
   toggleExcludeTeam,
@@ -36,7 +38,7 @@ const TeamCardRow = React.memo(({
       }`}>
       {/* Top Row: Player Name and Actions/Rental Code */}
       <div className="flex items-center justify-between gap-1 min-w-0">
-        <span className="font-bold text-xs text-slate-200 truncate">{team.player_name}</span>
+        <span className="font-bold text-xs text-slate-200 truncate" title={label}>{label}</span>
 
         <div className="flex items-center gap-1 shrink-0 -mr-1">
           {team.rental_code && (
@@ -52,7 +54,7 @@ const TeamCardRow = React.memo(({
               onChange={(e) => {
                 const valStr = e.target.value.replace(/[^0-6]/g, '');
                 let val = valStr ? parseInt(valStr[valStr.length - 1]) : 0;
-                updateTeamHomeCount(team.player_name, val);
+                updateTeamHomeCount(team.id, val);
               }}
               onFocus={(e) => e.target.select()}
               className="w-3 text-[10px] text-center bg-transparent text-slate-200 focus:outline-none focus:text-indigo-400 font-mono"
@@ -85,7 +87,7 @@ const TeamCardRow = React.memo(({
           <button
             onClick={(e) => {
               e.stopPropagation();
-              toggleExcludeTeam(team.player_name);
+              toggleExcludeTeam(team.id);
             }}
             className={`text-[9px] p-0.5 rounded hover:bg-slate-800/80 transition-colors cursor-pointer shrink-0 ${isExcluded ? 'text-red-400 hover:text-red-300' : 'text-slate-500 hover:text-slate-350'}`}
             title={isExcluded ? "Incluir time nos cálculos" : "Omitir time dos cálculos"}

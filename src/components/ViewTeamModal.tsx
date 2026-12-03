@@ -5,9 +5,9 @@ import { getPokeIcon, displayNatureName, exportToPokepaste, parsePokepaste, getN
 interface ViewTeamModalProps {
   viewingTeam: TeamData | null;
   onClose: () => void;
-  deleteTeam: (playerName: string) => void;
+  deleteTeam: (teamId: string) => void;
   onUpdateTeam: (
-    oldPlayerName: string,
+    teamId: string,
     newPlayerName: string,
     pasteText: string,
     rentalCode: string
@@ -74,7 +74,7 @@ const ViewTeamModal = ({
 
     try {
       const errorMsg = await onUpdateTeam(
-        viewingTeam.player_name,
+        viewingTeam.id,
         name,
         pasteInput,
         rentalCode
@@ -353,7 +353,7 @@ const ViewTeamModal = ({
         {/* Footer Actions */}
         <div className="flex justify-between items-center pt-3 border-t border-slate-800 shrink-0">
           <button
-            onClick={() => deleteTeam(viewingTeam.player_name)}
+            onClick={() => deleteTeam(viewingTeam.id)}
             className="bg-red-950/30 hover:bg-red-900/50 text-red-400 hover:text-red-300 border border-red-900/40 hover:border-red-600/50 text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5"
           >
             <span>🗑️</span> Excluir Time

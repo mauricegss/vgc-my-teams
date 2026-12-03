@@ -318,7 +318,7 @@ export const findIsolatedTeams = (teams: TeamData[], pokemonCopies: Record<strin
         if (!t1.team) return false;
         return !teams.some(t2 => {
             if (!t2.team) return false;
-            if (t1.player_name === t2.player_name) return false;
+            if (t1.id === t2.id) return false;
             // Does t1 share ANY constrained pokemon with t2 that conflicts?
             return t1.team.some(p1 => {
                 if (!p1.name) return false;
@@ -444,8 +444,8 @@ export const getPokemonSharingMode = (
     if (!poke.name) return null;
 
     // Filter combo to other teams that contain this pokemon species
-    const otherTeamsWithSpecies = combo.filter(t => 
-        t.player_name !== currentTeam.player_name && 
+    const otherTeamsWithSpecies = combo.filter(t =>
+        t.id !== currentTeam.id &&
         t.team.some(p => p.name === poke.name)
     );
 
@@ -490,6 +490,64 @@ export const exportToPokepaste = (teamData: TeamData): string => {
         })
         .filter(Boolean)
         .join('\n');
+};
+
+// Gera um id único e estável para identificar um time (nomes podem se repetir)
+export const generateTeamId = (): string => {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+    }
+    return `t_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+};
+
+// Garante que todo time tenha um id único (dados antigos vieram sem id)
+export const ensureTeamIds = (teams: TeamData[]): { teams: TeamData[]; changed: boolean } => {
+    const seen = new Set<string>();
+    let changed = false;
+    const next = teams.map(t => {
+        let id = typeof t.id === 'string' ? t.id.trim() : '';
+        if (!id || seen.has(id)) {
+            id = generateTeamId();
+            changed = true;
+        }
+        seen.add(id);
+        return t.id === id ? t : { ...t, id };
+    });
+    return { teams: next, changed };
+};
+
+// Converte valores antigos salvos por nome em ids (ou mantém ids já válidos)
+export const migrateStoredTeamIds = (stored: unknown[], teams: TeamData[]): string[] => {
+    const idSet = new Set(teams.map(t => t.id));
+    const idByName = new Map<string, string>();
+    teams.forEach(t => {
+        if (!idByName.has(t.player_name)) idByName.set(t.player_name, t.id);
+    });
+    return stored.map(value => {
+        if (typeof value !== 'string' || !value) return '';
+        if (idSet.has(value)) return value;
+        return idByName.get(value) || '';
+    });
+};
+
+// Rótulos de exibição: times com o mesmo nome ganham sufixo (1/2), (2/2)
+export const buildTeamLabels = (teams: TeamData[]): Map<string, string> => {
+    const totals = new Map<string, number>();
+    teams.forEach(t => totals.set(t.player_name, (totals.get(t.player_name) || 0) + 1));
+
+    const seen = new Map<string, number>();
+    const labels = new Map<string, string>();
+    teams.forEach(t => {
+        const total = totals.get(t.player_name) || 1;
+        if (total === 1) {
+            labels.set(t.id, t.player_name);
+            return;
+        }
+        const index = (seen.get(t.player_name) || 0) + 1;
+        seen.set(t.player_name, index);
+        labels.set(t.id, `${t.player_name} (${index}/${total})`);
+    });
+    return labels;
 };
 
 

@@ -17,6 +17,7 @@ export interface Pokemon {
 }
 
 export interface TeamData {
+    id: string;
     player_name: string;
     team: Pokemon[];
     rental_code?: string;
