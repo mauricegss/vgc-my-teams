@@ -627,7 +627,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
     <div className="h-screen p-2 sm:p-4 max-w-350 mx-auto flex flex-col gap-4 overflow-hidden">
       <header className="flex shrink-0 flex-wrap justify-between items-center gap-2 bg-slate-900/50 p-3 rounded-lg border border-slate-800">
         <h1 className="text-xl font-bold text-gradient tracking-tight">VGC Roster Architect</h1>
-        <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+        <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:shrink-0">
           <button onClick={() => setShowCompareModal(true)} className="bg-pink-600 hover:bg-pink-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
             ⚖️ Comparar Times
           </button>
