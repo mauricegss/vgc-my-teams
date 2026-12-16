@@ -1,6 +1,6 @@
-# 🎮 VGC Team Space
+# 🎮 VGC My Teams
 
-> **VGC Team Space** é uma aplicação web projetada para ajudar jogadores competitivos de Pokémon (formato VGC) a gerenciar e organizar seus times de forma eficiente, sem conflitos de Pokémon duplicados.
+> **VGC My Teams** é uma aplicação web projetada para ajudar jogadores competitivos de Pokémon (formato VGC) a gerenciar e organizar seus times de forma eficiente, sem conflitos de Pokémon duplicados.
 
 ---
 
@@ -10,7 +10,7 @@ No cenário competitivo de Pokémon VGC, jogadores frequentemente constroem e te
 
 Se você tentar usar o mesmo Pokémon em múltiplos times de torneio ao mesmo tempo, pode gerar conflitos de disponibilidade no console.
 
-O **VGC Team Space** resolve isso:
+O **VGC My Teams** resolve isso:
 - **Armazenamento de Times:** Salve todos os seus times competitivos em um só lugar.
 - **Organização sem Conflitos:** Disponibiliza formas de organizar e planejar o uso de seus times de modo a destacar e evitar conflitos caso você não tenha múltiplos exemplares do mesmo Pokémon disponíveis fisicamente no seu jogo.
 
@@ -43,3 +43,15 @@ Este projeto foi construído utilizando as seguintes tecnologias modernas de des
    ```bash
    npm run build
    ```
+
+---
+
+## 🔐 Login e dados por pessoa
+
+Os times agora pertencem a uma conta (usuário + senha):
+
+- **API** (`api/_auth.ts` + `api/auth/*.ts`): `POST /api/auth/{register,login,logout,password}` e `GET /api/auth/me`. As senhas usam `scrypt` com sal aleatório; a sessão fica em cookie `vgc_session` (`HttpOnly`, `SameSite=Lax`, `Path=/`, 30 dias).
+- **Dados por conta**: `vgc_my_teams:<usuario>:teams` e `vgc_my_teams:<usuario>:copies`. Sem login, as APIs de dados respondem `401`.
+- **Migração legada**: na primeira leitura da conta `mauricegss`, os dados antigos (`vgc_teams` e `vgc_copies`) são copiados para as chaves dela, sem apagar os registros originais. Outras contas começam vazias.
+- **Local sem Upstash**: as contas ficam em memória (somem ao reiniciar o servidor).
+- **No Hub**: o `vgc-project-hub` prefixa as chamadas automaticamente para `/api/my-teams/*` e publica os endpoints sob o namespace do app.

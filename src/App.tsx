@@ -22,6 +22,8 @@ import AddTeamModal from './components/AddTeamModal';
 import FrequencyModal from './components/FrequencyModal';
 import CompareTeamsModal from './components/CompareTeamsModal';
 import ViewTeamModal from './components/ViewTeamModal';
+import { AuthGate, AccountButton } from './components/AuthGate';
+import type { AuthUser } from './components/AuthGate';
 
 
 
@@ -46,7 +48,12 @@ const getLocalTeams = (): TeamData[] => {
   return local as unknown as TeamData[];
 };
 
-function App() {
+interface TeamSpaceProps {
+  user: AuthUser;
+  onLogout: () => Promise<void>;
+}
+
+function TeamSpace({ user, onLogout }: TeamSpaceProps) {
   const [activeTooltip, setActiveTooltip] = useState<{
     name: string;
     nature?: string;
@@ -618,9 +625,9 @@ function App() {
 
   return (
     <div className="h-screen p-2 sm:p-4 max-w-350 mx-auto flex flex-col gap-4 overflow-hidden">
-      <header className="flex shrink-0 justify-between items-center bg-slate-900/50 p-3 rounded-lg border border-slate-800">
+      <header className="flex shrink-0 flex-wrap justify-between items-center gap-2 bg-slate-900/50 p-3 rounded-lg border border-slate-800">
         <h1 className="text-xl font-bold text-gradient tracking-tight">VGC Roster Architect</h1>
-        <div className="flex gap-2 shrink-0">
+        <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
           <button onClick={() => setShowCompareModal(true)} className="bg-pink-600 hover:bg-pink-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
             ⚖️ Comparar Times
           </button>
@@ -630,6 +637,7 @@ function App() {
           <button onClick={() => setShowAddModal(true)} className="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
             + Criar Time
           </button>
+          <AccountButton user={user} onLogout={onLogout} />
         </div>
       </header>
 
@@ -1207,6 +1215,14 @@ function App() {
       })()}
     </div>
   )
+}
+
+function App() {
+  return (
+    <AuthGate appName="VGC My Teams">
+      {({ user, logout }) => <TeamSpace user={user} onLogout={logout} />}
+    </AuthGate>
+  );
 }
 
 export default App
