@@ -76,9 +76,14 @@ const TeamCardRow = React.memo(({
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-ink-700/50 pt-1.5">
-        <div className="flex shrink-0 gap-0.5">
+        <div className="flex min-w-0 shrink gap-0.5">
           {team.team.map((p, i) => (
-            <PokemonIcon key={i} poke={p} setActiveTooltip={setActiveTooltip} />
+            <PokemonIcon
+              key={i}
+              poke={p}
+              sizeClass="h-5 w-5 shrink-0 sm:h-6 sm:w-6 lg:h-5 lg:w-5 xl:h-6 xl:w-6"
+              setActiveTooltip={setActiveTooltip}
+            />
           ))}
         </div>
         <div className="flex shrink-0 items-center gap-0.5">

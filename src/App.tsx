@@ -698,7 +698,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             </div>
           </div>
 
-          <div className="custom-scrollbar grid grid-cols-1 content-start gap-1.5 sm:grid-cols-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1">
+          <div className="custom-scrollbar grid grid-cols-1 content-start gap-1.5 sm:grid-cols-2 lg:min-h-0 lg:flex-1 lg:grid-cols-3 lg:overflow-y-auto lg:pr-1">
             {orderedTeams.map((team) => (
               <TeamCardRow
                 key={team.id}
