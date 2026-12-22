@@ -1,6 +1,7 @@
 import React from 'react';
 import type { TeamData } from '../types';
 import PokemonIcon from './PokemonIcon';
+import { EyeIcon, EyeOffIcon, HomeIcon, SearchIcon } from './icons';
 
 interface TeamCardRowProps {
   team: TeamData;
@@ -29,70 +30,86 @@ const TeamCardRow = React.memo(({
   setActiveTooltip,
   updateTeamHomeCount
 }: TeamCardRowProps) => {
-  return (
-    <div className={`flex flex-col justify-between p-2 px-2 rounded-lg border transition-all w-full h-[65px] ${isExcluded
-      ? 'opacity-40 bg-slate-950/20 border-slate-900 shadow-none'
-      : isIsolated
-        ? 'bg-amber-950/15 border-amber-500/30 hover:bg-amber-950/25 hover:border-amber-500/40 shadow-sm shadow-amber-500/5'
-        : 'bg-indigo-950/15 border-indigo-900/20 hover:bg-indigo-950/30 hover:border-indigo-900/35'
-      }`}>
-      {/* Top Row: Player Name and Actions/Rental Code */}
-      <div className="flex items-center justify-between gap-1 min-w-0">
-        <span className="font-bold text-xs text-slate-200 truncate" title={label}>{label}</span>
+  const cardTone = isExcluded
+    ? 'border-ink-800 bg-ink-950/50 opacity-60'
+    : isIsolated
+      ? 'border-warn/35 bg-warn/10 hover:border-warn/55'
+      : 'border-ink-700 bg-ink-850 hover:border-accent/40 hover:bg-ink-800';
 
-        <div className="flex items-center gap-1 shrink-0 -mr-1">
+  return (
+    <div className={`flex min-h-[68px] w-full flex-col justify-between gap-1.5 rounded-lg border p-2 transition-colors ${cardTone}`}>
+      <div className="flex min-w-0 items-center justify-between gap-1">
+        <span className="truncate text-xs font-semibold text-paper" title={label}>{label}</span>
+
+        <div className="flex shrink-0 items-center gap-1">
           {team.rental_code && (
-            <span className="text-[11px] text-indigo-300 font-mono bg-indigo-900/30 px-1 py-[2px] rounded select-all max-w-[95px] truncate leading-none" title={team.rental_code}>
+            <span
+              className="max-w-[92px] truncate rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-link select-all"
+              title={team.rental_code}
+            >
               {team.rental_code}
             </span>
           )}
-          <div className="flex items-center bg-slate-900/50 border border-slate-700/50 rounded px-0.5 py-[1px]" title="Quantidade de Pokémon que já tem no HOME">
+          <div
+            className="flex items-center gap-0.5 rounded-md border border-ink-700 bg-ink-950 px-1 py-0.5"
+            title="Quantidade de Pokémon que você já tem no HOME"
+          >
             <input
               type="text"
+              inputMode="numeric"
               maxLength={1}
+              aria-label={`Pokémon já no HOME no time ${label}`}
               value={team.home_count ?? 0}
               onChange={(e) => {
                 const valStr = e.target.value.replace(/[^0-6]/g, '');
-                let val = valStr ? parseInt(valStr[valStr.length - 1]) : 0;
+                const val = valStr ? parseInt(valStr[valStr.length - 1]) : 0;
                 updateTeamHomeCount(team.id, val);
               }}
               onFocus={(e) => e.target.select()}
-              className="w-3 text-[10px] text-center bg-transparent text-slate-200 focus:outline-none focus:text-indigo-400 font-mono"
+              className="w-3 bg-transparent text-center font-mono text-[10px] font-semibold text-paper focus:outline-none focus:text-accent"
               onClick={(e) => e.stopPropagation()}
             />
-            <span className="text-[10px] text-slate-500 font-bold leading-none mx-[1px]">/</span>
-            <span className="text-[11px] grayscale opacity-75 leading-none">🏠</span>
+            <span className="text-[10px] leading-none text-faint">/</span>
+            <HomeIcon className="h-3 w-3 text-muted" />
           </div>
         </div>
       </div>
 
-      {/* Bottom Row: Pokémon Icons and Actions */}
-      <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/30">
-        <div className="flex gap-0.5 shrink-0">
+      <div className="flex items-center justify-between gap-2 border-t border-ink-700/50 pt-1.5">
+        <div className="flex shrink-0 gap-0.5">
           {team.team.map((p, i) => (
             <PokemonIcon key={i} poke={p} setActiveTooltip={setActiveTooltip} />
           ))}
         </div>
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex shrink-0 items-center gap-0.5">
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               setViewingTeam(team);
             }}
-            className="text-[10px] p-0.5 rounded hover:bg-slate-800/80 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+            className="grid h-7 w-7 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-ink-700 hover:text-paper"
             title="Visualizar time completo"
+            aria-label={`Visualizar time ${label}`}
           >
-            🔍
+            <SearchIcon className="h-3.5 w-3.5" />
           </button>
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               toggleExcludeTeam(team.id);
             }}
-            className={`text-[9px] p-0.5 rounded hover:bg-slate-800/80 transition-colors cursor-pointer shrink-0 ${isExcluded ? 'text-red-400 hover:text-red-300' : 'text-slate-500 hover:text-slate-350'}`}
-            title={isExcluded ? "Incluir time nos cálculos" : "Omitir time dos cálculos"}
+            className={`grid h-7 w-7 cursor-pointer place-items-center rounded-md transition-colors ${
+              isExcluded
+                ? 'text-danger hover:bg-danger/10 hover:text-danger'
+                : 'text-muted hover:bg-ink-700 hover:text-paper'
+            }`}
+            title={isExcluded ? 'Incluir time nos cálculos' : 'Omitir time dos cálculos'}
+            aria-label={isExcluded ? `Incluir time ${label} nos cálculos` : `Omitir time ${label} dos cálculos`}
+            aria-pressed={isExcluded}
           >
-            {isExcluded ? '🙈' : '👁️'}
+            {isExcluded ? <EyeOffIcon className="h-3.5 w-3.5" /> : <EyeIcon className="h-3.5 w-3.5" />}
           </button>
         </div>
       </div>

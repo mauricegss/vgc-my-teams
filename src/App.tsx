@@ -24,6 +24,18 @@ import CompareTeamsModal from './components/CompareTeamsModal';
 import ViewTeamModal from './components/ViewTeamModal';
 import { AuthGate, AccountButton } from './components/AuthGate';
 import type { AuthUser } from './components/AuthGate';
+import {
+  ArrowRightIcon,
+  BoltIcon,
+  BrandMark,
+  CloseIcon,
+  CompareIcon,
+  EyeOffIcon,
+  FrequencyIcon,
+  HomeIcon,
+  PlusIcon,
+  RefreshIcon,
+} from './components/icons';
 
 
 
@@ -616,44 +628,77 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
 
   if (isLoading) {
     return (
-      <div className="h-screen w-screen flex flex-col items-center justify-center bg-slate-950 text-slate-300 gap-4">
-        <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-        <p className="font-bold text-sm tracking-widest uppercase text-indigo-400">Sincronizando com a Nuvem...</p>
+      <div className="flex min-h-dvh w-full flex-col items-center justify-center gap-3 bg-ink-950 text-muted">
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-ink-700 border-t-accent" />
+        <p className="text-xs font-medium">Carregando seus times…</p>
       </div>
     );
   }
 
   return (
-    <div className="h-screen p-2 sm:p-4 max-w-350 mx-auto flex flex-col gap-4 overflow-hidden">
-      <header className="flex shrink-0 flex-wrap justify-between items-center gap-2 bg-slate-900/50 p-3 rounded-lg border border-slate-800">
-        <h1 className="text-xl font-bold text-gradient tracking-tight">VGC Roster Architect</h1>
-        <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto sm:shrink-0">
-          <button onClick={() => setShowCompareModal(true)} className="bg-pink-600 hover:bg-pink-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
-            ⚖️ Comparar Times
-          </button>
-          <button onClick={() => setShowAnalysisModal(true)} className="bg-amber-600 hover:bg-amber-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
-            📊 Frequência
-          </button>
-          <button onClick={() => setShowAddModal(true)} className="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3 py-1.5 rounded font-bold shadow transition-all cursor-pointer">
-            + Criar Time
-          </button>
+    <div className="mx-auto flex min-h-dvh w-full max-w-[1400px] flex-col gap-3 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:gap-4 sm:p-4 lg:h-dvh lg:overflow-hidden">
+      <header className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 rounded-lg border border-ink-700 bg-ink-900 p-2.5 sm:flex sm:justify-between sm:gap-2 sm:px-3 sm:py-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <BrandMark className="h-5 w-5 shrink-0 text-accent" />
+          <h1 className="truncate font-display text-xl font-semibold leading-none text-paper">
+            VGC <span className="font-medium text-paper-dim">My Teams</span>
+          </h1>
+        </div>
+
+        <div className="justify-self-end sm:order-4">
           <AccountButton user={user} onLogout={onLogout} />
+        </div>
+
+        <div className="col-span-2 grid grid-cols-3 gap-2 sm:order-3 sm:flex sm:w-auto sm:shrink-0 sm:items-center">
+          <button
+            type="button"
+            onClick={() => setShowCompareModal(true)}
+            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-ink-700 bg-ink-850 px-2 text-[11px] font-semibold text-paper-dim transition-colors hover:border-ink-600 hover:bg-ink-800 hover:text-paper sm:h-8 sm:px-2.5"
+          >
+            <CompareIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Comparar</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowAnalysisModal(true)}
+            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-ink-700 bg-ink-850 px-2 text-[11px] font-semibold text-paper-dim transition-colors hover:border-ink-600 hover:bg-ink-800 hover:text-paper sm:h-8 sm:px-2.5"
+          >
+            <FrequencyIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Frequência</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowAddModal(true)}
+            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent px-2 text-[11px] font-semibold text-on-accent transition-colors hover:bg-accent-soft sm:h-8 sm:px-2.5"
+          >
+            <PlusIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Criar time</span>
+          </button>
         </div>
       </header>
 
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* COLUNA ESQUERDA: Banco de Times */}
-        <section className="glass rounded-lg p-2.5 border-t-2 border-emerald-500 h-full min-h-0 flex flex-col">
-          <div className="flex justify-between items-center mb-2 shrink-0">
-            <h2 className="text-sm font-bold text-emerald-400 flex items-center gap-1">
-              📋 Banco de Times {teams.length - activeTeams.length > 0 ? `(${teams.length} - ${teams.length - activeTeams.length}) = (${activeTeams.length})` : `(${teams.length})`}
-            </h2>
-            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-950/50 border border-slate-800" title="Total de Pokémon que você já tem no Home (times ativos)">
-              <span className="text-[9px] grayscale opacity-75">🏠</span>
-              <span className="text-[10px] font-bold text-slate-300">{totalHomeCount}</span>
+      <div className="flex flex-col gap-3 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:gap-4">
+        {/* Banco de Times */}
+        <section className="flex min-w-0 flex-col rounded-lg border border-ink-700 bg-ink-900 p-2.5 lg:h-full lg:min-h-0">
+          <div className="mb-2 flex shrink-0 items-center justify-between gap-2">
+            <div className="flex min-w-0 items-baseline gap-2">
+              <h2 className="font-display text-lg font-semibold leading-none text-paper">Banco de Times</h2>
+              <span className="truncate text-[11px] font-medium text-muted">
+                {teams.length - activeTeams.length > 0
+                  ? `${activeTeams.length} ativos de ${teams.length}`
+                  : `${teams.length} ${teams.length === 1 ? 'time' : 'times'}`}
+              </span>
+            </div>
+            <div
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-ink-700 bg-ink-850 px-2 py-1 text-[11px] text-paper-dim"
+              title="Total de Pokémon que você já tem no HOME nos times ativos"
+            >
+              <HomeIcon className="h-3.5 w-3.5 text-accent" />
+              <span className="font-mono font-semibold tabular-nums text-paper">{totalHomeCount}</span>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 flex-1 overflow-y-auto pr-1 custom-scrollbar">
+
+          <div className="custom-scrollbar grid grid-cols-1 content-start gap-1.5 sm:grid-cols-2 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1">
             {orderedTeams.map((team) => (
               <TeamCardRow
                 key={team.id}
@@ -670,57 +715,65 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             {Array.from({ length: Math.max(0, 18 - orderedTeams.length) }).map((_, idx) => (
               <div
                 key={`empty-placeholder-${idx}`}
-                className="flex flex-col justify-between gap-1.5 p-2 px-2.5 rounded-lg border border-dashed border-slate-800/40 bg-slate-900/10 opacity-30 w-full h-[70px] select-none pointer-events-none"
+                className="hidden min-h-[68px] select-none flex-col justify-between gap-1.5 rounded-lg border border-dashed border-ink-800 bg-ink-950/30 p-2 opacity-60 sm:flex"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-xs text-slate-500 font-mono">Time Vazio #{orderedTeams.length + idx + 1}</span>
-                  <span className="text-[10px] text-slate-500 font-mono opacity-50 bg-slate-900/50 px-1.5 py-0.5 rounded">XXXX-XXXX</span>
+                  <span className="font-mono text-[10px] font-medium text-faint">
+                    Time vazio #{orderedTeams.length + idx + 1}
+                  </span>
+                  <span className="rounded-sm border border-ink-800 bg-ink-900 px-1.5 py-0.5 font-mono text-[10px] text-faint">
+                    XXXX-XXXX
+                  </span>
                 </div>
-                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-950/20">
-                  <div className="flex gap-0.5 opacity-20">
+                <div className="flex items-center justify-between gap-2 border-t border-ink-800/60 pt-1.5">
+                  <div className="flex gap-0.5">
                     {Array.from({ length: 6 }).map((_, pIdx) => (
-                      <div key={pIdx} className="w-6 h-6 rounded-full bg-slate-800 border border-slate-700/50"></div>
+                      <span key={pIdx} className="h-6 w-6 rounded-full border border-dashed border-ink-800 bg-ink-900/60" />
                     ))}
                   </div>
-                  <span className="text-[9px] opacity-20">👁️</span>
+                  <EyeOffIcon className="h-3.5 w-3.5 text-ink-700" />
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* COLUNA DIREITA: Criar Composição (Coluna Inteira) */}
-        <section className="glass rounded-lg p-2.5 border-t-2 border-indigo-500 h-full min-h-0 flex flex-col">
-          <div className="flex justify-between items-center mb-2 shrink-0">
-            <h2 className="text-sm font-bold text-indigo-400 flex items-center gap-1">🛠️ Criar Composição</h2>
-            <div className="flex items-center gap-2">
+        {/* Criar Composição */}
+        <section className="flex min-w-0 flex-col rounded-lg border border-ink-700 bg-ink-900 p-2.5 lg:h-full lg:min-h-0">
+          <div className="mb-2 flex shrink-0 flex-wrap items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-semibold leading-none text-paper">Criar Composição</h2>
+            <div className="flex flex-wrap items-center gap-2">
               {selectedTeams.some(Boolean) && (
                 <button
+                  type="button"
                   onClick={() => setSelectedTeams(['', '', '', ''])}
-                  className="text-[9px] text-slate-400 hover:text-white px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded transition-all cursor-pointer font-bold border border-slate-700/50"
+                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-ink-700 bg-ink-850 px-2 text-[11px] font-medium text-paper-dim transition-colors hover:border-ink-600 hover:text-paper"
                 >
-                  Limpar Tudo
+                  <CloseIcon className="h-3 w-3" />
+                  Limpar
                 </button>
               )}
               {selectedComboTeams.length >= 2 && (
-                <span className="text-[10px] text-emerald-450 bg-emerald-950/30 border border-emerald-900/50 px-2 py-0.5 rounded-full font-bold">
-                  Custo Total: <strong className="font-extrabold">{comboTotalVp} VP</strong>
+                <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-ok/40 bg-ok/10 px-2 text-[11px] text-ok">
+                  <span className="text-muted">Custo total</span>
+                  <strong className="font-mono font-semibold tabular-nums">{comboTotalVp} VP</strong>
                 </span>
               )}
             </div>
           </div>
 
-          {/* Slots & Suggestions Scroll Container */}
-          <div className="flex-1 overflow-y-auto pr-1 custom-scrollbar flex flex-col gap-3">
-            {/* Slot 1 */}
-            <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-slate-800 bg-slate-900/10 hover:border-slate-700/50 transition-all duration-300">
-              <div className="flex justify-between items-center">
-                <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Slot #1 - Time Base</span>
+          <div className="custom-scrollbar flex flex-col gap-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-1">
+            {/* Slot 1: Time Base */}
+            <div className="flex flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-paper-dim">Time base (Slot 1)</span>
                 {selectedTeams[0] && (
                   <button
+                    type="button"
                     onClick={() => clearSlot(0)}
-                    className="text-[9px] text-red-400 hover:text-red-350 cursor-pointer font-bold px-1.5 py-0.5 rounded bg-red-950/20 border border-red-900/30 hover:border-red-900/60 transition-colors"
+                    className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-danger transition-colors hover:bg-danger/10"
                   >
+                    <CloseIcon className="h-3 w-3" />
                     Remover
                   </button>
                 )}
@@ -729,9 +782,9 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                 <select
                   value=""
                   onChange={e => handleSlotChange(0, e.target.value)}
-                  className="bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-300 w-full focus:outline-none focus:border-indigo-500 cursor-pointer"
+                  className="h-10 w-full cursor-pointer rounded-md border border-ink-700 bg-ink-950 px-2.5 text-base text-paper outline-none transition-colors focus:border-accent sm:h-9 sm:text-xs"
                 >
-                  <option value="">Selecione o Time Base...</option>
+                  <option value="">Selecione o time base...</option>
                   {slot1Options.map(t => (
                     <option key={t.id} value={t.id}>{teamLabels.get(t.id) || t.player_name}</option>
                   ))}
@@ -741,18 +794,25 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                   const team = activeTeams.find(t => t.id === selectedTeams[0]);
                   if (!team) return null;
                   return (
-                    <div className="flex items-center justify-between gap-3 bg-indigo-950/20 p-2 rounded-lg border border-indigo-900/30">
-                      <div className="flex flex-col min-w-0 flex-1">
-                        <span className="font-bold text-slate-200 text-xs truncate">{teamLabels.get(team.id) || team.player_name}</span>
+                    <div className="flex flex-col gap-2 rounded-md border border-ink-700 bg-ink-900 p-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                      <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <span className="truncate text-xs font-semibold text-paper">
+                          {teamLabels.get(team.id) || team.player_name}
+                        </span>
                         {team.rental_code && (
-                          <span className="text-[10px] text-indigo-300 font-mono bg-indigo-900/30 px-1.5 py-0.5 rounded select-all w-fit mt-1">
+                          <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-link">
                             {team.rental_code}
                           </span>
                         )}
                       </div>
-                      <div className="flex gap-0.5 shrink-0">
+                      <div className="flex shrink-0 gap-0.5">
                         {team.team.map((p, i) => (
-                          <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, team, selectedComboTeams)} setActiveTooltip={setActiveTooltip} />
+                          <PokemonIcon
+                            key={i}
+                            poke={p}
+                            sharingMode={getPokemonSharingMode(p, team, selectedComboTeams)}
+                            setActiveTooltip={setActiveTooltip}
+                          />
                         ))}
                       </div>
                     </div>
@@ -761,73 +821,87 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
               )}
             </div>
 
-            {/* Sugestões de Combinações de Slots 2 & 3 (Duplas Possíveis) */}
+            {/* Combinações para os slots 2 e 3 */}
             {selectedTeams[0] && !selectedTeams[1] && !selectedTeams[2] && (
-              <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-indigo-900/35 bg-indigo-950/10 shrink-0">
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] text-indigo-400 font-extrabold uppercase tracking-wider flex items-center gap-1.5">
-                    <span>⚡ Combinações de Próximos 2 Times (Slot 2 & 3)</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+              <div className="flex shrink-0 flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-paper-dim">
+                    <BoltIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
+                    <span className="truncate">Combinações para os slots 2 e 3</span>
                   </span>
-                  <span className="text-[8px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800 font-mono font-bold shrink-0">
+                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-[10px] font-medium text-muted">
                     {possiblePairsForSelectedTeam.length} {possiblePairsForSelectedTeam.length === 1 ? 'opção' : 'opções'}
                   </span>
                 </div>
                 {possiblePairsForSelectedTeam.length === 0 ? (
-                  <div className="text-[10px] text-red-400 italic p-2 bg-red-950/10 border border-dashed border-red-900/30 rounded text-center">
-                    Nenhum time compatível encontrado para fechar o trio com o Slot 1.
+                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                    Nenhum time compatível encontrado para fechar o trio com o slot 1.
                   </div>
                 ) : (
-                  <div className="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1 custom-scrollbar">
+                  <div className="custom-scrollbar flex max-h-56 flex-col gap-1.5 overflow-y-auto pr-1">
                     {possiblePairsForSelectedTeam.map((pair, idx) => {
                       const { teamA, teamB, totalVp } = pair;
                       const t1 = activeTeams.find(x => x.id === selectedTeams[0])!;
                       const combo = [t1, teamA, teamB].filter((x): x is TeamData => !!x);
 
                       return (
-                        <div
+                        <button
+                          type="button"
                           key={`${teamA.id}-${teamB ? teamB.id : 'null'}-${idx}`}
                           onClick={() => {
                             setSelectedTeams(prev => [prev[0], teamA.id, teamB ? teamB.id : '']);
                           }}
-                          className="bg-slate-900/70 hover:bg-slate-850 border border-slate-800/80 hover:border-indigo-500/50 rounded-lg p-2 text-left transition-all cursor-pointer flex items-center justify-between gap-3 hover:scale-[1.01] active:scale-[0.99] duration-150 group"
+                          className="flex w-full cursor-pointer flex-col gap-2 rounded-lg border border-ink-700 bg-ink-900 p-2 text-left transition-colors hover:border-accent/50 hover:bg-ink-800 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                         >
-                          <div className="flex-1 grid grid-cols-2 gap-2 divide-x divide-slate-800/50">
-                            {/* Team A (Slot 2) */}
-                            <div className="flex items-center justify-between gap-2 min-w-0 pr-2">
-                              <span className="font-bold text-xs text-slate-200 truncate">{teamLabels.get(teamA.id) || teamA.player_name}</span>
-                              <div className="flex gap-0.5 shrink-0">
+                          <div className="grid min-w-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:divide-x sm:divide-ink-700/60">
+                            <div className={teamB ? 'min-w-0 sm:pr-2' : 'min-w-0'}>
+                              <span className="block truncate text-xs font-semibold text-paper">
+                                {teamLabels.get(teamA.id) || teamA.player_name}
+                              </span>
+                              <div className="mt-1 flex gap-0.5">
                                 {teamA.team.map((p, i) => (
-                                  <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, teamA, combo)} setActiveTooltip={setActiveTooltip} />
+                                  <PokemonIcon
+                                    key={i}
+                                    poke={p}
+                                    sharingMode={getPokemonSharingMode(p, teamA, combo)}
+                                    setActiveTooltip={setActiveTooltip}
+                                  />
                                 ))}
                               </div>
                             </div>
-                            {/* Team B (Slot 3) */}
                             {teamB ? (
-                              <div className="flex items-center justify-between gap-2 min-w-0 pl-2">
-                                <span className="font-bold text-xs text-slate-200 truncate">{teamLabels.get(teamB.id) || teamB.player_name}</span>
-                                <div className="flex gap-0.5 shrink-0">
+                              <div className="min-w-0 border-t border-ink-700/60 pt-2 sm:border-t-0 sm:pl-2 sm:pt-0">
+                                <span className="block truncate text-xs font-semibold text-paper">
+                                  {teamLabels.get(teamB.id) || teamB.player_name}
+                                </span>
+                                <div className="mt-1 flex gap-0.5">
                                   {teamB.team.map((p, i) => (
-                                    <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, teamB, combo)} setActiveTooltip={setActiveTooltip} />
+                                    <PokemonIcon
+                                      key={i}
+                                      poke={p}
+                                      sharingMode={getPokemonSharingMode(p, teamB, combo)}
+                                      setActiveTooltip={setActiveTooltip}
+                                    />
                                   ))}
                                 </div>
                               </div>
                             ) : (
-                              <div className="flex items-center justify-center min-w-0 pl-2">
-                                <span className="text-[10px] text-slate-500 font-medium italic">Sem time adicional</span>
+                              <div className="flex items-center border-t border-ink-700/60 pt-2 sm:border-t-0 sm:pl-2 sm:pt-0">
+                                <span className="text-[11px] text-muted">Sem time adicional</span>
                               </div>
                             )}
                           </div>
 
-                          <div className="shrink-0 flex flex-col items-end gap-1 pl-2 border-l border-slate-800/50">
-                            <span className="text-[9px] text-emerald-450 bg-emerald-950/20 border border-emerald-900/30 px-1.5 py-0.2 rounded font-bold">
+                          <div className="flex shrink-0 items-center justify-between gap-2 border-t border-ink-700/60 pt-2 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0">
+                            <span className="rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-semibold text-ok">
                               {totalVp} VP
                             </span>
-                            <span className="text-[8px] text-indigo-400 group-hover:text-indigo-300 font-extrabold uppercase tracking-wider shrink-0 transition-colors">
-                              Selecionar ➔
+                            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-accent">
+                              Selecionar
+                              <ArrowRightIcon className="h-3 w-3" />
                             </span>
                           </div>
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
@@ -835,41 +909,39 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
               </div>
             )}
 
-            {/* Slot 2 */}
+            {/* Slot 2: Segundo Time */}
             {!selectedTeams[0] ? (
-              <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-dashed border-slate-800/40 bg-slate-900/5 opacity-50 select-none pointer-events-none">
-                <div className="flex justify-between items-center">
-                  <span className="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider">Slot #2 - Segundo Time</span>
-                </div>
-                <div className="text-[10.5px] text-slate-500 font-medium italic p-1">
-                  Selecione o Time Base primeiro...
-                </div>
+              <div className="pointer-events-none flex select-none flex-col gap-1.5 rounded-lg border border-dashed border-ink-700 bg-ink-900/40 p-2.5 opacity-60">
+                <span className="text-[11px] font-semibold text-muted">Segundo time (Slot 2)</span>
+                <p className="p-1 text-[11px] text-muted">Selecione o time base primeiro...</p>
               </div>
             ) : (
-              <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-slate-800 bg-slate-900/10 hover:border-slate-700/50 transition-all duration-300">
-                <div className="flex justify-between items-center">
-                  <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Slot #2 - Segundo Time</span>
+              <div className="flex flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5 transition-colors hover:border-ink-600">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-paper-dim">Segundo time (Slot 2)</span>
                   {selectedTeams[1] && (
                     <button
+                      type="button"
                       onClick={() => clearSlot(1)}
-                      className="text-[9px] text-red-400 hover:text-red-350 cursor-pointer font-bold px-1.5 py-0.5 rounded bg-red-950/20 border border-red-900/30 hover:border-red-900/60 transition-colors"
+                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-danger transition-colors hover:bg-danger/10"
                     >
+                      <CloseIcon className="h-3 w-3" />
                       Remover
                     </button>
                   )}
                 </div>
                 {!selectedTeams[1] ? (
                   slot2Options.length === 0 ? (
-                    <div className="text-center p-2 border border-dashed border-red-900/30 rounded bg-red-950/10 text-[10.5px] text-red-450">
-                      Nenhum time compatível disponível para o Slot 2.
+                    <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                      Nenhum time compatível disponível para o slot 2.
                     </div>
                   ) : (
                     <select
                       value=""
                       onChange={e => handleSlotChange(1, e.target.value)}
-                      className="bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-300 w-full focus:outline-none focus:border-indigo-500 cursor-pointer"
+                      className="h-10 w-full cursor-pointer rounded-md border border-ink-700 bg-ink-950 px-2.5 text-base text-paper outline-none transition-colors focus:border-accent sm:h-9 sm:text-xs"
                     >
-                      <option value="">Selecione o Segundo Time...</option>
+                      <option value="">Selecione o segundo time...</option>
                       {slot2Options.map(t => (
                         <option key={t.id} value={t.id}>{teamLabels.get(t.id) || t.player_name}</option>
                       ))}
@@ -884,28 +956,35 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                     const transitionCost1 = calculateTeamTransitionCost(team1, team, pokemonCopies).vpCost;
                     const transitionCost3 = team3 ? calculateTeamTransitionCost(team3, team, pokemonCopies).vpCost : null;
                     return (
-                      <div className="flex items-center justify-between gap-3 bg-indigo-950/20 p-2 rounded-lg border border-indigo-900/30">
-                        <div className="flex flex-col min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-bold text-slate-200 text-xs truncate">{teamLabels.get(team.id) || team.player_name}</span>
-                            <span className="text-[9px] text-emerald-450 bg-emerald-950/30 border border-emerald-900/40 px-1.5 py-0.2 rounded font-semibold shrink-0">
+                      <div className="flex flex-col gap-2 rounded-md border border-ink-700 bg-ink-900 p-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                        <div className="flex min-w-0 flex-1 flex-col gap-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="truncate text-xs font-semibold text-paper">
+                              {teamLabels.get(team.id) || team.player_name}
+                            </span>
+                            <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium text-ok">
                               +{transitionCost1} VP (Slot 1)
                             </span>
                             {transitionCost3 !== null && (
-                              <span className="text-[9px] text-emerald-450 bg-emerald-950/30 border border-emerald-900/40 px-1.5 py-0.2 rounded font-semibold shrink-0">
+                              <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium text-ok">
                                 +{transitionCost3} VP (Slot 3)
                               </span>
                             )}
                           </div>
                           {team.rental_code && (
-                            <span className="text-[10px] text-indigo-300 font-mono bg-indigo-900/30 px-1.5 py-0.5 rounded select-all w-fit mt-1">
+                            <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-link">
                               {team.rental_code}
                             </span>
                           )}
                         </div>
-                        <div className="flex gap-0.5 shrink-0">
+                        <div className="flex shrink-0 gap-0.5">
                           {team.team.map((p, i) => (
-                            <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, team, selectedComboTeams)} setActiveTooltip={setActiveTooltip} />
+                            <PokemonIcon
+                              key={i}
+                              poke={p}
+                              sharingMode={getPokemonSharingMode(p, team, selectedComboTeams)}
+                              setActiveTooltip={setActiveTooltip}
+                            />
                           ))}
                         </div>
                       </div>
@@ -915,24 +994,24 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
               </div>
             )}
 
-            {/* Sugestões de Trios Possíveis para Slot 2 */}
+            {/* Times possíveis para o Slot 2 */}
             {selectedTeams[0] && !selectedTeams[1] && selectedTeams[2] && (
-              <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-indigo-900/35 bg-indigo-950/10 shrink-0">
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] text-indigo-400 font-extrabold uppercase tracking-wider flex items-center gap-1.5">
-                    <span>⚡ Trios Possíveis (Compatíveis com Slot 1 e 3)</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-405"></span>
+              <div className="flex shrink-0 flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-paper-dim">
+                    <BoltIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
+                    <span className="truncate">Times possíveis para o slot 2</span>
                   </span>
-                  <span className="text-[8px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800 font-mono shrink-0">
+                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-[10px] font-medium text-muted">
                     {nonIsolatedSlot2Options.length} {nonIsolatedSlot2Options.length === 1 ? 'time' : 'times'}
                   </span>
                 </div>
                 {nonIsolatedSlot2Options.length === 0 ? (
-                  <div className="text-[10px] text-red-400 italic p-2 bg-red-950/10 border border-dashed border-red-900/30 rounded text-center">
-                    Nenhum time compatível com ambos os selecionados para o Slot 2.
+                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                    Nenhum time compatível com ambos os selecionados para o slot 2.
                   </div>
                 ) : (
-                  <div className="flex gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
+                  <div className="custom-scrollbar flex gap-2 overflow-x-auto pb-1.5">
                     {nonIsolatedSlot2Options.map(t => {
                       const t1 = activeTeams.find(x => x.id === selectedTeams[0])!;
                       const t3 = activeTeams.find(x => x.id === selectedTeams[2])!;
@@ -947,20 +1026,27 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                           type="button"
                           key={t.id}
                           onClick={() => handleSlotChange(1, t.id)}
-                          className="bg-slate-900/70 hover:bg-slate-855 border border-slate-800/80 hover:border-indigo-500/50 rounded-lg p-2 text-left transition-all shrink-0 cursor-pointer flex flex-col gap-1 w-52 hover:scale-[1.02] active:scale-95 duration-200"
+                          className="flex w-56 shrink-0 cursor-pointer flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-900 p-2 text-left transition-colors hover:border-accent/50 hover:bg-ink-800"
                         >
-                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{teamLabels.get(t.id) || t.player_name}</span>
-                          <div className="flex items-center justify-between gap-1 w-full">
-                            <span className="text-[9px] text-purple-400 bg-purple-950/30 border border-purple-900/40 px-1.5 py-0.2 rounded font-bold shrink-0">
+                          <span className="block w-full truncate text-xs font-semibold text-paper">
+                            {teamLabels.get(t.id) || t.player_name}
+                          </span>
+                          <div className="flex w-full items-center justify-between gap-1">
+                            <span className="shrink-0 rounded-sm border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
                               {estimatedTotal} VP
                             </span>
-                            <div className="flex gap-0.5 shrink-0 opacity-80">
+                            <div className="flex shrink-0 gap-0.5">
                               {t.team.map((p, i) => (
-                                <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, t, combo)} setActiveTooltip={setActiveTooltip} />
+                                <PokemonIcon
+                                  key={i}
+                                  poke={p}
+                                  sharingMode={getPokemonSharingMode(p, t, combo)}
+                                  setActiveTooltip={setActiveTooltip}
+                                />
                               ))}
                             </div>
                           </div>
-                          <div className="flex justify-between items-center text-[9px] text-slate-500 font-medium border-t border-slate-800/40 pt-1 mt-0.5">
+                          <div className="mt-0.5 flex items-center justify-between border-t border-ink-700/60 pt-1.5 text-[10px] font-medium text-muted">
                             <span>S1: +{cost1} VP</span>
                             <span>S3: +{cost3} VP</span>
                           </div>
@@ -972,24 +1058,24 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
               </div>
             )}
 
-            {/* Sugestões de Trios Possíveis para Slot 3 */}
+            {/* Times possíveis para o Slot 3 */}
             {selectedTeams[0] && selectedTeams[1] && !selectedTeams[2] && (
-              <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-indigo-900/35 bg-indigo-950/10 shrink-0">
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] text-indigo-400 font-extrabold uppercase tracking-wider flex items-center gap-1.5">
-                    <span>⚡ Trios Possíveis (Compatíveis com Slot 1 e 2)</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-405"></span>
+              <div className="flex shrink-0 flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-paper-dim">
+                    <BoltIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
+                    <span className="truncate">Times possíveis para o slot 3</span>
                   </span>
-                  <span className="text-[8px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800 font-mono shrink-0">
+                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-[10px] font-medium text-muted">
                     {nonIsolatedSlot3Options.length} {nonIsolatedSlot3Options.length === 1 ? 'time' : 'times'}
                   </span>
                 </div>
                 {nonIsolatedSlot3Options.length === 0 ? (
-                  <div className="text-[10px] text-red-400 italic p-2 bg-red-950/10 border border-dashed border-red-900/30 rounded text-center">
-                    Nenhum time compatível com ambos os selecionados para o Slot 3.
+                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                    Nenhum time compatível com ambos os selecionados para o slot 3.
                   </div>
                 ) : (
-                  <div className="flex gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
+                  <div className="custom-scrollbar flex gap-2 overflow-x-auto pb-1.5">
                     {nonIsolatedSlot3Options.map(t => {
                       const t1 = activeTeams.find(x => x.id === selectedTeams[0])!;
                       const t2 = activeTeams.find(x => x.id === selectedTeams[1])!;
@@ -1004,20 +1090,27 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                           type="button"
                           key={t.id}
                           onClick={() => handleSlotChange(2, t.id)}
-                          className="bg-slate-900/70 hover:bg-slate-855 border border-slate-800/80 hover:border-indigo-500/50 rounded-lg p-2 text-left transition-all shrink-0 cursor-pointer flex flex-col gap-1 w-52 hover:scale-[1.02] active:scale-95 duration-200"
+                          className="flex w-56 shrink-0 cursor-pointer flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-900 p-2 text-left transition-colors hover:border-accent/50 hover:bg-ink-800"
                         >
-                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{teamLabels.get(t.id) || t.player_name}</span>
-                          <div className="flex items-center justify-between gap-1 w-full">
-                            <span className="text-[9px] text-purple-400 bg-purple-950/30 border border-purple-900/40 px-1.5 py-0.2 rounded font-bold shrink-0">
+                          <span className="block w-full truncate text-xs font-semibold text-paper">
+                            {teamLabels.get(t.id) || t.player_name}
+                          </span>
+                          <div className="flex w-full items-center justify-between gap-1">
+                            <span className="shrink-0 rounded-sm border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
                               {estimatedTotal} VP
                             </span>
-                            <div className="flex gap-0.5 shrink-0 opacity-80">
+                            <div className="flex shrink-0 gap-0.5">
                               {t.team.map((p, i) => (
-                                <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, t, combo)} setActiveTooltip={setActiveTooltip} />
+                                <PokemonIcon
+                                  key={i}
+                                  poke={p}
+                                  sharingMode={getPokemonSharingMode(p, t, combo)}
+                                  setActiveTooltip={setActiveTooltip}
+                                />
                               ))}
                             </div>
                           </div>
-                          <div className="flex justify-between items-center text-[9px] text-slate-500 font-medium border-t border-slate-800/40 pt-1 mt-0.5">
+                          <div className="mt-0.5 flex items-center justify-between border-t border-ink-700/60 pt-1.5 text-[10px] font-medium text-muted">
                             <span>S1: +{cost1} VP</span>
                             <span>S2: +{cost2} VP</span>
                           </div>
@@ -1029,41 +1122,39 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
               </div>
             )}
 
-            {/* Slot 3 */}
+            {/* Slot 3: Terceiro Time */}
             {!selectedTeams[0] ? (
-              <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-dashed border-slate-800/40 bg-slate-900/5 opacity-50 select-none pointer-events-none">
-                <div className="flex justify-between items-center">
-                  <span className="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider">Slot #3 - Terceiro Time</span>
-                </div>
-                <div className="text-[10.5px] text-slate-500 font-medium italic p-1">
-                  Selecione o Time Base primeiro...
-                </div>
+              <div className="pointer-events-none flex select-none flex-col gap-1.5 rounded-lg border border-dashed border-ink-700 bg-ink-900/40 p-2.5 opacity-60">
+                <span className="text-[11px] font-semibold text-muted">Terceiro time (Slot 3)</span>
+                <p className="p-1 text-[11px] text-muted">Selecione o time base primeiro...</p>
               </div>
             ) : (
-              <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-slate-800 bg-slate-900/10 hover:border-slate-700/50 transition-all duration-300">
-                <div className="flex justify-between items-center">
-                  <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Slot #3 - Terceiro Time</span>
+              <div className="flex flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5 transition-colors hover:border-ink-600">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-paper-dim">Terceiro time (Slot 3)</span>
                   {selectedTeams[2] && (
                     <button
+                      type="button"
                       onClick={() => clearSlot(2)}
-                      className="text-[9px] text-red-400 hover:text-red-350 cursor-pointer font-bold px-1.5 py-0.5 rounded bg-red-950/20 border border-red-900/30 hover:border-red-900/60 transition-colors"
+                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-danger transition-colors hover:bg-danger/10"
                     >
+                      <CloseIcon className="h-3 w-3" />
                       Remover
                     </button>
                   )}
                 </div>
                 {!selectedTeams[2] ? (
                   slot3Options.length === 0 ? (
-                    <div className="text-center p-2 border border-dashed border-red-900/30 rounded bg-red-950/10 text-[10.5px] text-red-450">
-                      Nenhum time compatível disponível para o Slot 3.
+                    <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                      Nenhum time compatível disponível para o slot 3.
                     </div>
                   ) : (
                     <select
                       value=""
                       onChange={e => handleSlotChange(2, e.target.value)}
-                      className="bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-xs text-slate-350 w-full focus:outline-none focus:border-indigo-500 cursor-pointer"
+                      className="h-10 w-full cursor-pointer rounded-md border border-ink-700 bg-ink-950 px-2.5 text-base text-paper outline-none transition-colors focus:border-accent sm:h-9 sm:text-xs"
                     >
-                      <option value="">Selecione o Terceiro Time...</option>
+                      <option value="">Selecione o terceiro time...</option>
                       {slot3Options.map(t => (
                         <option key={t.id} value={t.id}>{teamLabels.get(t.id) || t.player_name}</option>
                       ))}
@@ -1078,28 +1169,35 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                     const transitionCost1 = calculateTeamTransitionCost(team1, team, pokemonCopies).vpCost;
                     const transitionCost2 = team2 ? calculateTeamTransitionCost(team2, team, pokemonCopies).vpCost : null;
                     return (
-                      <div className="flex items-center justify-between gap-3 bg-indigo-950/20 p-2 rounded-lg border border-indigo-900/30">
-                        <div className="flex flex-col min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-bold text-slate-200 text-xs truncate">{teamLabels.get(team.id) || team.player_name}</span>
-                            <span className="text-[9px] text-indigo-300 bg-indigo-950/40 border border-indigo-900/40 px-1.5 py-0.2 rounded shrink-0">
+                      <div className="flex flex-col gap-2 rounded-md border border-ink-700 bg-ink-900 p-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                        <div className="flex min-w-0 flex-1 flex-col gap-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="truncate text-xs font-semibold text-paper">
+                              {teamLabels.get(team.id) || team.player_name}
+                            </span>
+                            <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium text-ok">
                               +{transitionCost1} VP (Slot 1)
                             </span>
                             {transitionCost2 !== null && (
-                              <span className="text-[9px] text-indigo-300 bg-indigo-950/40 border border-indigo-900/40 px-1.5 py-0.2 rounded shrink-0">
+                              <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium text-ok">
                                 +{transitionCost2} VP (Slot 2)
                               </span>
                             )}
                           </div>
                           {team.rental_code && (
-                            <span className="text-[10px] text-indigo-300 font-mono bg-indigo-900/30 px-1.5 py-0.5 rounded select-all w-fit mt-1">
+                            <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-link">
                               {team.rental_code}
                             </span>
                           )}
                         </div>
-                        <div className="flex gap-0.5 shrink-0">
+                        <div className="flex shrink-0 gap-0.5">
                           {team.team.map((p, i) => (
-                            <PokemonIcon key={i} poke={p} sharingMode={getPokemonSharingMode(p, team, selectedComboTeams)} setActiveTooltip={setActiveTooltip} />
+                            <PokemonIcon
+                              key={i}
+                              poke={p}
+                              sharingMode={getPokemonSharingMode(p, team, selectedComboTeams)}
+                              setActiveTooltip={setActiveTooltip}
+                            />
                           ))}
                         </div>
                       </div>
@@ -1109,44 +1207,47 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
               </div>
             )}
 
-            {/* Times Reservas Possíveis (Troca Custo Zero) */}
+            {/* Times reservas possíveis (troca com custo zero) */}
             {selectedTeams[0] && selectedTeams[1] && selectedTeams[2] && (
-              <div className="flex flex-col gap-1.5 p-2 rounded-xl border border-emerald-900/35 bg-emerald-950/10 shrink-0">
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] text-emerald-450 font-extrabold uppercase tracking-wider flex items-center gap-1.5">
-                    <span>🔄 Times Reservas Possíveis (Troca Custo Zero)</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-450"></span>
+              <div className="flex shrink-0 flex-col gap-1.5 rounded-lg border border-ok/25 bg-ink-850 p-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-paper-dim">
+                    <RefreshIcon className="h-3.5 w-3.5 shrink-0 text-ok" />
+                    <span className="truncate">Times reservas (troca com custo zero)</span>
                   </span>
-                  <span className="text-[8px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800 font-mono shrink-0">
+                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-[10px] font-medium text-muted">
                     {possibleFourthTeams.length} {possibleFourthTeams.length === 1 ? 'time' : 'times'}
                   </span>
                 </div>
                 {possibleFourthTeams.length === 0 ? (
-                  <div className="text-[10px] text-slate-500 italic p-2 bg-slate-950/20 border border-dashed border-slate-800/40 rounded text-center">
+                  <div className="rounded-md border border-dashed border-ink-700 bg-ink-900/60 p-2 text-center text-[11px] leading-relaxed text-muted">
                     Nenhum time da reserva pode substituir os slots ativos com custo de 0 VP.
                   </div>
                 ) : (
-                  <div className="flex gap-2 overflow-x-auto pb-1.5 custom-scrollbar">
+                  <div className="custom-scrollbar flex gap-2 overflow-x-auto pb-1.5">
                     {possibleFourthTeams.map((item) => {
                       return (
                         <div
                           key={item.team.id}
-                          className="bg-slate-900/70 border border-slate-800/80 rounded-lg p-2 text-left flex flex-col gap-1 w-50 shrink-0 select-none"
+                          className="flex w-56 shrink-0 select-none flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-900 p-2 text-left"
                         >
-                          <span className="font-bold text-xs text-slate-200 truncate block w-full">{teamLabels.get(item.team.id) || item.team.player_name}</span>
-                          <div className="flex items-center justify-between gap-1 w-full">
-                            <div className="flex gap-0.5 shrink-0 opacity-80">
-                              {item.team.team.map((p, i) => (
-                                <PokemonIcon key={i} poke={p} setActiveTooltip={setActiveTooltip} />
-                              ))}
-                            </div>
+                          <span className="block w-full truncate text-xs font-semibold text-paper">
+                            {teamLabels.get(item.team.id) || item.team.player_name}
+                          </span>
+                          <div className="flex gap-0.5">
+                            {item.team.team.map((p, i) => (
+                              <PokemonIcon key={i} poke={p} setActiveTooltip={setActiveTooltip} />
+                            ))}
                           </div>
 
-                          <div className="flex flex-col gap-1 border-t border-slate-800/40 pt-1 mt-0.5">
-                            <span className="text-[8.5px] text-slate-500 uppercase font-bold">Trocas Possíveis:</span>
+                          <div className="mt-0.5 flex flex-col gap-1 border-t border-ink-700/60 pt-1.5">
+                            <span className="text-[10px] font-medium text-muted">Trocas possíveis</span>
                             <div className="flex flex-wrap gap-1">
                               {item.replacements.map(r => (
-                                <span key={r.slotIndex} className="text-[8.5px] text-emerald-400 bg-emerald-950/30 border border-emerald-900/40 px-1.5 py-0.2 rounded font-extrabold flex items-center gap-0.5">
+                                <span
+                                  key={r.slotIndex}
+                                  className="inline-flex items-center rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-semibold text-ok"
+                                >
                                   S{r.slotIndex}: {r.newTotalVp} VP
                                 </span>
                               ))}
@@ -1159,7 +1260,6 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                 )}
               </div>
             )}
-
           </div>
         </section>
       </div>
@@ -1177,7 +1277,6 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
         pokemonCopies={pokemonCopies}
         setPokemonCopies={setPokemonCopies}
       />
-
 
       <CompareTeamsModal
         isOpen={showCompareModal}
@@ -1201,20 +1300,20 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
         const { name, nature, sharingMode, x, y } = activeTooltip;
         return (
           <div
-            className="fixed z-[9999] bg-slate-900 text-[9px] px-1.5 py-0.5 rounded shadow-xl whitespace-nowrap text-slate-200 pointer-events-none -translate-x-1/2 -translate-y-full mb-1"
+            className="pointer-events-none fixed z-[9999] mb-1 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-ink-700 bg-ink-900 px-2 py-1 text-[11px] leading-none text-paper"
             style={{
               left: `${x}px`,
               top: `${y}px`,
             }}
           >
-            {name || '???'} {nature && <span className="text-blue-300">({displayNatureName(nature)})</span>}
-            {sharingMode === 'identical' && <span className="ml-1 text-emerald-400 font-bold">(Idêntico)</span>}
-            {sharingMode === 'copy' && <span className="ml-1 text-amber-500 font-bold">(Cópia)</span>}
+            {name || '???'} {nature && <span className="text-link">({displayNatureName(nature)})</span>}
+            {sharingMode === 'identical' && <span className="ml-1 font-semibold text-ok">(Idêntico)</span>}
+            {sharingMode === 'copy' && <span className="ml-1 font-semibold text-warn">(Cópia)</span>}
           </div>
         );
       })()}
     </div>
-  )
+  );
 }
 
 function App() {

@@ -1,5 +1,7 @@
 import { useState, useMemo } from 'react';
-import { parsePokepaste, getPokeIcon, displayNatureName, getNatureStatModifiers } from '../utils';
+import { parsePokepaste } from '../utils';
+import PokemonCard from './PokemonCard';
+import { AlertIcon, CheckIcon, ClipboardIcon, CloseIcon, PlusIcon } from './icons';
 
 interface AddTeamModalProps {
   isOpen: boolean;
@@ -26,7 +28,7 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
       return;
     }
     if (parsedPasteTeam.length !== 6) {
-      setPasteError(`Cole um Pokepaste com 6 Pokemon. Encontrei ${parsedPasteTeam.length}.`);
+      setPasteError(`Cole um Pokepaste com 6 Pokémon. Encontrei ${parsedPasteTeam.length}.`);
       return;
     }
 
@@ -49,38 +51,50 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
     }
   };
 
+  const isComplete = parsedPasteTeam.length === 6;
+  const countTone = isComplete
+    ? 'border-ok/40 bg-ok/10 text-ok'
+    : parsedPasteTeam.length > 0
+      ? 'border-warn/40 bg-warn/10 text-warn'
+      : 'border-ink-700 bg-ink-900 text-muted';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-md" onClick={onClose}></div>
-      
-      <div className="relative glass w-full max-w-6xl rounded-2xl shadow-2xl p-4 sm:p-5 flex flex-col border border-slate-700/60 bg-slate-900/95">
-        
-        {/* Header & Form Bar */}
-        <div className="flex flex-col gap-2 pb-3 border-b border-slate-800 shrink-0">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2">
-              <span className="text-lg">➕</span>
-              <h2 className="text-base sm:text-lg font-bold text-slate-100">
-                Importar / Criar Time
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
+      <div className="absolute inset-0 bg-black/75" onClick={onClose}></div>
+
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="add-team-title"
+        className="relative flex max-h-[calc(100dvh-1rem)] w-full max-w-6xl flex-col overflow-hidden rounded-xl border border-ink-700 bg-ink-900 sm:max-h-[92dvh]"
+      >
+        <div className="shrink-0 border-b border-ink-700/70 p-3 sm:p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <PlusIcon className="h-4 w-4 shrink-0 text-accent" />
+              <h2 id="add-team-title" className="truncate text-base font-semibold text-paper">
+                Importar ou criar time
               </h2>
             </div>
 
             <button
+              type="button"
               onClick={onClose}
-              className="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center font-bold text-sm transition-colors cursor-pointer"
+              className="icon-btn h-9 w-9"
               title="Fechar"
+              aria-label="Fechar"
             >
-              ✕
+              <CloseIcon className="h-4 w-4" />
             </button>
           </div>
 
-          {/* Form Inputs */}
-          <div className="flex items-center gap-3 bg-slate-950/70 border border-slate-800/90 rounded-xl px-3 py-2 flex-wrap sm:flex-nowrap">
-            <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-              <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">
-                Nome:
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-ink-700 bg-ink-950 px-2.5 py-2 sm:gap-3">
+            <div className="flex min-w-[180px] flex-1 items-center gap-2">
+              <label htmlFor="add-team-name" className="shrink-0 text-[11px] font-medium text-paper-dim">
+                Nome
               </label>
               <input
+                id="add-team-name"
                 type="text"
                 value={newTeamName}
                 onChange={e => {
@@ -88,205 +102,102 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
                   if (pasteError) setPasteError('');
                 }}
                 placeholder="Ex: Wolfe Glick"
-                className="w-full bg-slate-900 border border-slate-700/80 focus:border-blue-500 rounded-lg px-2.5 py-1 text-xs text-slate-100 font-semibold focus:outline-none transition-colors"
+                className="h-10 min-w-0 flex-1 rounded-md border border-ink-700 bg-ink-900 px-2.5 text-base text-paper outline-none transition-colors placeholder:text-faint focus:border-accent sm:text-xs"
               />
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">
-                Rental:
+            <div className="flex items-center gap-2">
+              <label htmlFor="add-team-rental" className="shrink-0 text-[11px] font-medium text-paper-dim">
+                Rental
               </label>
               <input
+                id="add-team-rental"
                 type="text"
                 value={newRentalCode}
                 onChange={e => setNewRentalCode(e.target.value.toUpperCase())}
                 placeholder="Ex: H7HM18T977"
-                className="w-36 bg-slate-900 border border-slate-700/80 focus:border-blue-500 rounded px-2 py-1 text-xs font-mono text-indigo-300 focus:outline-none transition-colors uppercase tracking-wider"
+                className="h-10 w-28 rounded-md border border-ink-700 bg-ink-900 px-2.5 font-mono text-base text-link outline-none transition-colors placeholder:text-faint focus:border-accent sm:w-32 sm:text-xs"
               />
             </div>
 
             <div className="shrink-0">
               <span
-                className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border flex items-center gap-1 leading-none ${
-                  parsedPasteTeam.length === 6
-                    ? 'text-emerald-400 bg-emerald-950/40 border-emerald-700/50'
-                    : 'text-slate-400 bg-slate-900/80 border-slate-800'
-                }`}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2 text-[11px] font-medium ${countTone}`}
               >
-                <span>{parsedPasteTeam.length === 6 ? '✓' : '⚠️'}</span>
-                <span>{parsedPasteTeam.length}/6 Pokémon</span>
+                {isComplete ? (
+                  <CheckIcon className="h-3.5 w-3.5" />
+                ) : (
+                  <AlertIcon className="h-3.5 w-3.5" />
+                )}
+                <span className="font-mono tabular-nums">{parsedPasteTeam.length}/6 Pokémon</span>
               </span>
             </div>
           </div>
         </div>
 
-        {/* Content Body: 6 Pokémon Cards (Left) + Pokepaste Textarea (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-3.5 py-3 items-stretch">
-          
-          {/* Left Column: 6 Pokémon Cards in 3x2 grid */}
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                Preview dos Pokémon ({parsedPasteTeam.length}/6)
-              </span>
-              <span className="text-[10px] text-slate-500">Preview dinâmico</span>
+        <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto p-3 sm:p-4">
+          <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <div className="flex min-w-0 flex-col gap-2">
+              <span className="text-[11px] font-semibold text-paper-dim">Preview dos Pokémon</span>
+
+              {parsedPasteTeam.length === 0 ? (
+                <div className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-ink-700 bg-ink-950/40 p-6 text-center sm:min-h-[280px]">
+                  <ClipboardIcon className="h-6 w-6 text-faint" />
+                  <p className="text-xs leading-relaxed text-muted">
+                    Cole o texto do Pokepaste ao lado para ver o preview da equipe.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+                  {parsedPasteTeam.map((p, idx) => (
+                    <PokemonCard key={p.name + '-' + idx} poke={p} />
+                  ))}
+                </div>
+              )}
             </div>
 
-            {parsedPasteTeam.length === 0 ? (
-              <div className="bg-slate-950/40 border border-dashed border-slate-800 rounded-xl p-8 text-center text-xs text-slate-400 flex flex-col items-center justify-center min-h-[280px]">
-                <span className="text-2xl mb-1">📋</span>
-                <p className="font-semibold text-slate-300">Cole o texto do Pokepaste ao lado para ver o preview da equipe.</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                {parsedPasteTeam.map((p, idx) => {
-                  const { plus, minus } = getNatureStatModifiers(p.nature);
-
-                  return (
-                    <div
-                      key={p.name + '-' + idx}
-                      className="bg-slate-950/70 border border-slate-800/90 hover:border-slate-700 rounded-xl p-2.5 flex flex-col gap-2 shadow-sm transition-colors"
-                    >
-                      {/* Header: Sprite, Name, Item */}
-                      <div className="flex items-center gap-2">
-                        <img
-                          src={getPokeIcon(p.name)}
-                          alt={p.name}
-                          className="w-8 h-8 object-contain shrink-0"
-                          onError={e => {
-                            e.currentTarget.src =
-                              'https://r2.limitlesstcg.net/pokemon/gen9/unown.png';
-                          }}
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="font-bold text-xs text-slate-100 truncate leading-tight">
-                            {p.name || '???'}
-                          </div>
-                          <div className="text-[10px] text-amber-300/90 font-medium truncate leading-tight">
-                            {p.item ? `@ ${p.item}` : 'Sem item'}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Ability & Nature */}
-                      <div className="grid grid-cols-2 gap-1 bg-slate-900/90 rounded-lg px-2 py-1 border border-slate-800/60 text-[9px]">
-                        <div className="min-w-0 truncate">
-                          <span className="text-[8px] uppercase tracking-wider font-bold text-slate-500 mr-1">
-                            Ab:
-                          </span>
-                          <span className="text-slate-300 font-medium">{p.ability || '-'}</span>
-                        </div>
-                        <div className="min-w-0 truncate text-right">
-                          <span className="text-[8px] uppercase tracking-wider font-bold text-slate-500 mr-1">
-                            Nat:
-                          </span>
-                          <span className="text-indigo-300 font-medium">{displayNatureName(p.nature)}</span>
-                        </div>
-                      </div>
-
-                      {/* EVs Grid with + for buffed and - for debuffed */}
-                      <div className="grid grid-cols-6 gap-1">
-                        {(['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const).map(stat => {
-                          const isPlus = plus === stat;
-                          const isMinus = minus === stat;
-                          const val = p.evs[stat] || 0;
-
-                          return (
-                            <div
-                              key={stat}
-                              className={`rounded-md py-1 px-0.5 text-center border ${
-                                isPlus
-                                  ? 'bg-rose-950/40 border-rose-700/60'
-                                  : isMinus
-                                  ? 'bg-blue-950/40 border-blue-700/60'
-                                  : val > 0
-                                  ? 'bg-slate-900/90 border-slate-700/70'
-                                  : 'bg-slate-900/40 border-slate-800/40'
-                              }`}
-                            >
-                              <div
-                                className={`text-[7px] uppercase font-bold leading-none ${
-                                  isPlus ? 'text-rose-400' : isMinus ? 'text-blue-400' : 'text-slate-500'
-                                }`}
-                              >
-                                {stat}
-                              </div>
-                              <div
-                                className={`text-[9px] font-mono leading-tight mt-0.5 font-bold ${
-                                  isPlus
-                                    ? 'text-rose-300'
-                                    : isMinus
-                                    ? 'text-blue-300'
-                                    : val > 0
-                                    ? 'text-slate-200'
-                                    : 'text-slate-600'
-                                }`}
-                              >
-                                {val}
-                                {isPlus ? '+' : isMinus ? '-' : ''}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      {/* Moves Grid */}
-                      <div className="grid grid-cols-2 gap-1 pt-1 border-t border-slate-800/60">
-                        {p.moves.map((move, midx) => (
-                          <div
-                            key={midx}
-                            className="bg-slate-900/90 border border-slate-800/80 rounded px-1.5 py-0.5 text-[9px] text-slate-200 font-medium truncate text-center"
-                            title={move}
-                          >
-                            {move || '-'}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Right Column: Pokepaste Textarea Panel */}
-          <div className="flex flex-col gap-1.5 h-full">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <label htmlFor="add-team-pokepaste" className="text-[11px] font-semibold text-paper-dim">
                 Pokepaste
-              </span>
-              {pasteError && <span className="text-[10px] text-red-400 font-semibold">{pasteError}</span>}
+              </label>
+              {pasteError && (
+                <p role="alert" className="text-[11px] font-medium leading-relaxed text-danger">
+                  {pasteError}
+                </p>
+              )}
+              <textarea
+                id="add-team-pokepaste"
+                value={pasteInput}
+                onChange={e => {
+                  setPasteInput(e.target.value);
+                  if (pasteError) setPasteError('');
+                }}
+                placeholder={
+                  'Aerodactyl @ Aerodactylite\nAbility: Unnerve\nLevel: 50\nEVs: 12 HP / 12 Atk / 9 Def / 1 SpD / 32 Spe\nJolly Nature\n- Rock Slide\n- Dual Wingbeat\n- Tailwind\n- Protect'
+                }
+                className="custom-scrollbar min-h-[220px] w-full flex-1 resize-none rounded-lg border border-ink-700 bg-ink-950 p-3 font-mono text-base leading-relaxed text-paper outline-none transition-colors placeholder:text-faint focus:border-accent sm:text-[11px] lg:min-h-[320px]"
+              />
             </div>
-
-            <textarea
-              value={pasteInput}
-              onChange={e => {
-                setPasteInput(e.target.value);
-                if (pasteError) setPasteError('');
-              }}
-              placeholder={"Aerodactyl @ Aerodactylite\nAbility: Unnerve\nLevel: 50\nEVs: 12 HP / 12 Atk / 9 Def / 1 SpD / 32 Spe\nJolly Nature\n- Rock Slide\n- Dual Wingbeat\n- Tailwind\n- Protect"}
-              className="w-full flex-1 min-h-[300px] bg-slate-950/90 border border-slate-800 focus:border-blue-500 rounded-xl p-3 font-mono text-[11px] leading-relaxed text-slate-200 focus:outline-none custom-scrollbar resize-none transition-colors shadow-inner"
-            />
           </div>
         </div>
 
-        {/* Footer Actions */}
-        <div className="flex justify-end items-center gap-2.5 pt-3 border-t border-slate-800 shrink-0">
+        <div className="flex shrink-0 items-center justify-end gap-2 border-t border-ink-700/70 p-3 sm:px-4">
           <button
+            type="button"
             onClick={onClose}
-            className="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-4 py-1.5 rounded-xl transition-all cursor-pointer"
+            className="h-10 cursor-pointer rounded-md border border-ink-600 px-3.5 text-xs font-semibold text-paper-dim transition-colors hover:bg-ink-800 hover:text-paper sm:h-9"
           >
             Cancelar
           </button>
           <button
+            type="button"
             onClick={handleSave}
             disabled={isSavingTeam || parsedPasteTeam.length !== 6 || !newTeamName.trim()}
-            className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold px-5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-lg shadow-blue-600/25"
+            className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent px-4 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-45 sm:h-9"
           >
-            <span>{isSavingTeam ? 'Salvando...' : 'Importar Time'}</span>
+            {isSavingTeam ? 'Salvando…' : 'Importar time'}
           </button>
         </div>
-
       </div>
     </div>
   );

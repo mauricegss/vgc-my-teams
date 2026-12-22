@@ -13,15 +13,15 @@ interface PokemonIconProps {
   } | null>>;
 }
 
-const PokemonIcon = React.memo(({ 
-  poke, 
+const PokemonIcon = React.memo(({
+  poke,
   sharingMode,
   setActiveTooltip
 }: PokemonIconProps) => {
   const ringClass = sharingMode === 'identical'
-    ? 'ring-2 ring-emerald-400 bg-emerald-400/20 rounded-full'
+    ? 'ring-2 ring-ok/80 bg-ok/15 rounded-full'
     : sharingMode === 'copy'
-      ? 'ring-2 ring-amber-500 bg-amber-500/20 rounded-full'
+      ? 'ring-2 ring-warn/80 bg-warn/15 rounded-full'
       : '';
 
   const handleMouseEnter = (e: React.MouseEvent) => {
@@ -56,17 +56,17 @@ const PokemonIcon = React.memo(({
   }, [poke.name, poke.nature, sharingMode, setActiveTooltip]);
 
   return (
-    <div 
-      className={`relative group/icon ${ringClass}`} 
+    <div
+      className={`relative shrink-0 ${ringClass}`}
       title={poke.nature ? `${poke.name} (${displayNatureName(poke.nature)})` : poke.name}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <img 
-        src={getPokeIcon(poke.name)} 
-        alt={poke.name} 
-        className="w-6 h-6 object-contain filter drop-shadow-md pointer-events-none"
-        onError={(e) => (e.currentTarget.src = 'https://r2.limitlesstcg.net/pokemon/gen9/unown.png')} 
+      <img
+        src={getPokeIcon(poke.name)}
+        alt={poke.name}
+        className="pointer-events-none h-6 w-6 object-contain"
+        onError={(e) => (e.currentTarget.src = 'https://r2.limitlesstcg.net/pokemon/gen9/unown.png')}
       />
     </div>
   );

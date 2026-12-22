@@ -1,5 +1,6 @@
 import React from 'react';
 import { getPokeIcon } from '../utils';
+import { CloseIcon, FrequencyIcon, MinusIcon, PlusIcon } from './icons';
 
 interface FrequencyModalProps {
   isOpen: boolean;
@@ -9,97 +10,141 @@ interface FrequencyModalProps {
   setPokemonCopies: React.Dispatch<React.SetStateAction<Record<string, number>>>;
 }
 
-const FrequencyModal = ({ 
-  isOpen, 
-  onClose, 
-  pokemonFrequencies, 
-  pokemonCopies, 
-  setPokemonCopies 
+const FrequencyModal = ({
+  isOpen,
+  onClose,
+  pokemonFrequencies,
+  pokemonCopies,
+  setPokemonCopies
 }: FrequencyModalProps) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose}></div>
-      <div className="relative glass w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl shadow-2xl p-6">
-        <div className="flex justify-between items-center mb-4 shrink-0">
-          <div>
-            <h2 className="text-xl font-bold text-blue-400">📊 Frequência & Cópias</h2>
-            <p className="text-[11px] text-slate-400 mt-1">
-              Ajuste o número de <strong>Cópias</strong> se você possui múltiplas cópias físicas do mesmo Pokémon (por exemplo, possuir 2 cópias permite usar 2 builds diferentes dele no mesmo trio sem custo de transição).
-            </p>
-          </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white">✕</button>
-        </div>
-        <div className="flex-1 overflow-y-auto custom-scrollbar pr-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {pokemonFrequencies.map(({ name, count, variations }) => {
-            const copies = pokemonCopies[name] || 1;
-            return (
-              <div 
-                key={name} 
-                className={`flex items-center justify-between p-2 rounded border transition-all ${
-                  copies > 1 
-                    ? 'bg-blue-950/40 border-blue-500/50' 
-                    : 'bg-slate-900/40 border-slate-800 hover:bg-slate-800/80'
-                }`}
-              >
-                <div className="flex items-center gap-2 min-w-0 flex-1">
-                  <img 
-                    src={getPokeIcon(name)} 
-                    alt={name} 
-                    className="w-6 h-6 object-contain shrink-0" 
-                    onError={(e) => (e.currentTarget.src = 'https://r2.limitlesstcg.net/pokemon/gen9/unown.png')} 
-                  />
-                  <div className="flex flex-col min-w-0">
-                    <span className="font-bold text-[11px] text-slate-200 truncate">{name}</span>
-                    <span className="text-[9px] text-slate-500 whitespace-nowrap">
-                      {count} {count === 1 ? 'vez' : 'vezes'} • {variations} {variations === 1 ? 'variação' : 'variações'}
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 bg-slate-950/45 p-1 px-2.5 rounded-lg border border-slate-800/60 shrink-0">
-                  <span className="text-[10px] text-slate-400 font-bold">Cópias:</span>
-                  <button 
-                    type="button" 
-                    onClick={() => {
-                      const current = pokemonCopies[name] || 1;
-                      if (current > 1) {
-                        setPokemonCopies(prev => {
-                          const next = { ...prev };
-                          if (current === 2) {
-                            delete next[name];
-                          } else {
-                            next[name] = current - 1;
-                          }
-                          return next;
-                        });
-                      }
-                    }} 
-                    className="w-4 h-4 flex items-center justify-center bg-slate-800 text-[10px] text-slate-355 rounded hover:bg-slate-700 cursor-pointer"
-                  >
-                    -
-                  </button>
-                  <span className={`text-[10px] font-mono font-bold w-3 text-center ${copies > 1 ? 'text-blue-400 font-extrabold' : 'text-slate-450'}`}>{copies}</span>
-                  <button 
-                    type="button" 
-                    onClick={() => {
-                      const current = pokemonCopies[name] || 1;
-                      setPokemonCopies(prev => ({
-                        ...prev,
-                        [name]: current + 1
-                      }));
-                    }} 
-                    className="w-4 h-4 flex items-center justify-center bg-slate-800 text-[10px] text-slate-355 rounded hover:bg-slate-700 cursor-pointer"
-                  >
-                    +
-                  </button>
-                </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
+      <div className="absolute inset-0 bg-black/75" onClick={onClose}></div>
+
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="frequency-title"
+        className="relative flex max-h-[calc(100dvh-1rem)] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-ink-700 bg-ink-900 sm:max-h-[85dvh]"
+      >
+        <div className="shrink-0 border-b border-ink-700/70 p-4 sm:p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <FrequencyIcon className="h-4 w-4 shrink-0 text-accent" />
+                <h2 id="frequency-title" className="text-base font-semibold text-paper">
+                  Frequência e cópias
+                </h2>
               </div>
-            )
-          })}
+              <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+                Ajuste quantas cópias você tem de cada Pokémon. Com 2 cópias, dá para usar duas builds diferentes dele no mesmo trio sem custo de transição.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="icon-btn h-9 w-9"
+              title="Fechar"
+              aria-label="Fechar"
+            >
+              <CloseIcon className="h-4 w-4" />
+            </button>
+          </div>
         </div>
-        <div className="flex justify-end pt-4 border-t border-slate-800 mt-4 shrink-0">
-          <button onClick={onClose} className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-6 py-2 rounded-lg transition-all">
+
+        <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
+          {pokemonFrequencies.length === 0 ? (
+            <p className="rounded-lg border border-dashed border-ink-700 bg-ink-950/40 p-6 text-center text-[11px] leading-relaxed text-muted">
+              Nenhum Pokémon aparece em mais de um time ativo.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {pokemonFrequencies.map(({ name, count, variations }) => {
+                const copies = pokemonCopies[name] || 1;
+                return (
+                  <div
+                    key={name}
+                    className={`flex items-center justify-between gap-2 rounded-lg border p-2 transition-colors ${
+                      copies > 1 ? 'border-accent/40 bg-accent/10' : 'border-ink-700 bg-ink-850'
+                    }`}
+                  >
+                    <div className="flex min-w-0 flex-1 items-center gap-2">
+                      <img
+                        src={getPokeIcon(name)}
+                        alt={name}
+                        className="h-8 w-8 shrink-0 object-contain"
+                        onError={e => {
+                          e.currentTarget.src = 'https://r2.limitlesstcg.net/pokemon/gen9/unown.png';
+                        }}
+                      />
+                      <div className="flex min-w-0 flex-col">
+                        <span className="truncate text-xs font-semibold text-paper">{name}</span>
+                        <span className="truncate text-[10px] text-muted">
+                          {count} {count === 1 ? 'vez' : 'vezes'}, {variations} {variations === 1 ? 'variação' : 'variações'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-0.5 rounded-md border border-ink-700 bg-ink-950 p-0.5 pl-2">
+                      <span className="text-[10px] font-medium text-muted">Cópias</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const current = pokemonCopies[name] || 1;
+                          if (current <= 1) return;
+                          setPokemonCopies(prev => {
+                            const next = { ...prev };
+                            if (current === 2) {
+                              delete next[name];
+                            } else {
+                              next[name] = current - 1;
+                            }
+                            return next;
+                          });
+                        }}
+                        disabled={copies <= 1}
+                        aria-label={`Diminuir cópias de ${name}`}
+                        className="grid h-7 w-7 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-ink-800 hover:text-paper disabled:cursor-not-allowed disabled:opacity-35"
+                      >
+                        <MinusIcon className="h-3 w-3" />
+                      </button>
+                      <span
+                        className={`w-4 text-center font-mono text-xs font-semibold tabular-nums ${
+                          copies > 1 ? 'text-accent' : 'text-paper-dim'
+                        }`}
+                      >
+                        {copies}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const current = pokemonCopies[name] || 1;
+                          setPokemonCopies(prev => ({
+                            ...prev,
+                            [name]: current + 1
+                          }));
+                        }}
+                        aria-label={`Aumentar cópias de ${name}`}
+                        className="grid h-7 w-7 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-ink-800 hover:text-paper"
+                      >
+                        <PlusIcon className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="flex shrink-0 justify-end border-t border-ink-700/70 p-3 sm:px-5">
+          <button
+            type="button"
+            onClick={onClose}
+            className="h-10 cursor-pointer rounded-md border border-ink-600 px-3.5 text-xs font-semibold text-paper-dim transition-colors hover:bg-ink-800 hover:text-paper sm:h-9"
+          >
             Fechar
           </button>
         </div>

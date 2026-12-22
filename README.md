@@ -1,10 +1,10 @@
-# 🎮 VGC My Teams
+# VGC My Teams
 
 > **VGC My Teams** é uma aplicação web projetada para ajudar jogadores competitivos de Pokémon (formato VGC) a gerenciar e organizar seus times de forma eficiente, sem conflitos de Pokémon duplicados.
 
 ---
 
-## 🎯 O Problema & A Solução
+## O Problema & A Solução
 
 No cenário competitivo de Pokémon VGC, jogadores frequentemente constroem e testam múltiplos times. No entanto, na prática (especialmente se você joga nos jogos oficiais do console como *Pokémon Scarlet & Violet*), você pode ter apenas **um** exemplar treinado de um determinado Pokémon (ex: um único *Gholdengo* ou um único *Ogerpon-Hearthflame* competitivo). 
 
@@ -16,18 +16,18 @@ O **VGC My Teams** resolve isso:
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 Este projeto foi construído utilizando as seguintes tecnologias modernas de desenvolvimento web:
 
 - **React** (Biblioteca para interfaces de usuário)
 - **TypeScript** (Tipagem estática para robustez do código)
 - **Vite** (Ferramenta de build extremamente rápida)
-- **CSS Vanilla** (Estilização responsiva e customizada)
+- **Tailwind CSS v4** (Estilização responsiva e tokens visuais)
 
 ---
 
-## 🚀 Como Rodar o Projeto Localmente
+## Como Rodar o Projeto Localmente
 
 1. **Instale as dependências:**
    ```bash
@@ -46,7 +46,7 @@ Este projeto foi construído utilizando as seguintes tecnologias modernas de des
 
 ---
 
-## 🔐 Login e dados por pessoa
+## Login e dados por pessoa
 
 Os times agora pertencem a uma conta (usuário + senha):
 
