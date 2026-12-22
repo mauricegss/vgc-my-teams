@@ -653,7 +653,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
           <button
             type="button"
             onClick={() => setShowCompareModal(true)}
-            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-ink-700 bg-ink-850 px-2 text-[11px] font-semibold text-paper-dim transition-colors hover:border-ink-600 hover:bg-ink-800 hover:text-paper sm:h-8 sm:px-2.5"
+            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-md border border-ink-700 bg-ink-850 px-1.5 text-xs font-semibold text-paper-dim transition-colors hover:border-ink-600 hover:bg-ink-800 hover:text-paper sm:gap-1.5 sm:px-2.5"
           >
             <CompareIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">Comparar</span>
@@ -661,7 +661,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
           <button
             type="button"
             onClick={() => setShowAnalysisModal(true)}
-            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-ink-700 bg-ink-850 px-2 text-[11px] font-semibold text-paper-dim transition-colors hover:border-ink-600 hover:bg-ink-800 hover:text-paper sm:h-8 sm:px-2.5"
+            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-md border border-ink-700 bg-ink-850 px-1.5 text-xs font-semibold text-paper-dim transition-colors hover:border-ink-600 hover:bg-ink-800 hover:text-paper sm:gap-1.5 sm:px-2.5"
           >
             <FrequencyIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">Frequência</span>
@@ -669,7 +669,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-accent px-2 text-[11px] font-semibold text-on-accent transition-colors hover:bg-accent-soft sm:h-8 sm:px-2.5"
+            className="inline-flex h-9 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-md bg-accent px-1.5 text-xs font-semibold text-on-accent transition-colors hover:bg-accent-soft sm:gap-1.5 sm:px-2.5"
           >
             <PlusIcon className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">Criar time</span>
@@ -683,14 +683,14 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
           <div className="mb-2 flex shrink-0 items-center justify-between gap-2">
             <div className="flex min-w-0 items-baseline gap-2">
               <h2 className="font-display text-lg font-semibold leading-none text-paper">Banco de Times</h2>
-              <span className="truncate text-[11px] font-medium text-muted">
+              <span className="truncate text-xs font-medium text-muted">
                 {teams.length - activeTeams.length > 0
                   ? `${activeTeams.length} ativos de ${teams.length}`
                   : `${teams.length} ${teams.length === 1 ? 'time' : 'times'}`}
               </span>
             </div>
             <div
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-ink-700 bg-ink-850 px-2 py-1 text-[11px] text-paper-dim"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-ink-700 bg-ink-850 px-2 py-1 text-xs text-paper-dim"
               title="Total de Pokémon que você já tem no HOME nos times ativos"
             >
               <HomeIcon className="h-3.5 w-3.5 text-accent" />
@@ -718,10 +718,10 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                 className="hidden min-h-[68px] select-none flex-col justify-between gap-1.5 rounded-lg border border-dashed border-ink-800 bg-ink-950/30 p-2 opacity-60 sm:flex"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] font-medium text-faint">
+                  <span className="font-mono text-xs font-medium text-faint">
                     Time vazio #{orderedTeams.length + idx + 1}
                   </span>
-                  <span className="rounded-sm border border-ink-800 bg-ink-900 px-1.5 py-0.5 font-mono text-[10px] text-faint">
+                  <span className="rounded-sm border border-ink-800 bg-ink-900 px-1.5 py-0.5 font-mono text-xs text-faint">
                     XXXX-XXXX
                   </span>
                 </div>
@@ -747,14 +747,14 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                 <button
                   type="button"
                   onClick={() => setSelectedTeams(['', '', '', ''])}
-                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-ink-700 bg-ink-850 px-2 text-[11px] font-medium text-paper-dim transition-colors hover:border-ink-600 hover:text-paper"
+                  className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-md border border-ink-700 bg-ink-850 px-2 text-xs font-medium text-paper-dim transition-colors hover:border-ink-600 hover:text-paper"
                 >
                   <CloseIcon className="h-3 w-3" />
                   Limpar
                 </button>
               )}
               {selectedComboTeams.length >= 2 && (
-                <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-ok/40 bg-ok/10 px-2 text-[11px] text-ok">
+                <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-ok/40 bg-ok/10 px-2 text-xs text-ok">
                   <span className="text-muted">Custo total</span>
                   <strong className="font-mono font-semibold tabular-nums">{comboTotalVp} VP</strong>
                 </span>
@@ -766,12 +766,12 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             {/* Slot 1: Time Base */}
             <div className="flex flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-paper-dim">Time base (Slot 1)</span>
+                <span className="text-xs font-semibold text-paper-dim">Time base (Slot 1)</span>
                 {selectedTeams[0] && (
                   <button
                     type="button"
                     onClick={() => clearSlot(0)}
-                    className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-danger transition-colors hover:bg-danger/10"
+                    className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-medium text-danger transition-colors hover:bg-danger/10"
                   >
                     <CloseIcon className="h-3 w-3" />
                     Remover
@@ -800,7 +800,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                           {teamLabels.get(team.id) || team.player_name}
                         </span>
                         {team.rental_code && (
-                          <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-link">
+                          <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-xs leading-none text-link">
                             {team.rental_code}
                           </span>
                         )}
@@ -825,16 +825,16 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             {selectedTeams[0] && !selectedTeams[1] && !selectedTeams[2] && (
               <div className="flex shrink-0 flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-paper-dim">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-paper-dim">
                     <BoltIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
                     <span className="truncate">Combinações para os slots 2 e 3</span>
                   </span>
-                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-xs font-medium text-muted">
                     {possiblePairsForSelectedTeam.length} {possiblePairsForSelectedTeam.length === 1 ? 'opção' : 'opções'}
                   </span>
                 </div>
                 {possiblePairsForSelectedTeam.length === 0 ? (
-                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-xs leading-relaxed text-warn">
                     Nenhum time compatível encontrado para fechar o trio com o slot 1.
                   </div>
                 ) : (
@@ -887,16 +887,16 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                               </div>
                             ) : (
                               <div className="flex items-center border-t border-ink-700/60 pt-2 sm:border-t-0 sm:pl-2 sm:pt-0 lg:border-t lg:border-ink-700/60 lg:pl-0 lg:pt-2 xl:border-t-0 xl:pl-2 xl:pt-0">
-                                <span className="text-[11px] text-muted">Sem time adicional</span>
+                                <span className="text-xs text-muted">Sem time adicional</span>
                               </div>
                             )}
                           </div>
 
                           <div className="flex shrink-0 items-center justify-between gap-2 border-t border-ink-700/60 pt-2 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0 lg:flex-row lg:items-center lg:justify-between lg:border-l-0 lg:border-t lg:border-ink-700/60 lg:pl-0 lg:pt-2 xl:flex-col xl:items-end xl:border-l xl:border-t-0 xl:pl-2 xl:pt-0">
-                            <span className="rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-semibold text-ok">
+                            <span className="rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-xs font-semibold text-ok">
                               {totalVp} VP
                             </span>
-                            <span className="inline-flex items-center gap-1 text-[10px] font-medium text-accent">
+                            <span className="inline-flex items-center gap-1 text-xs font-medium text-accent">
                               Selecionar
                               <ArrowRightIcon className="h-3 w-3" />
                             </span>
@@ -912,18 +912,18 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             {/* Slot 2: Segundo Time */}
             {!selectedTeams[0] ? (
               <div className="pointer-events-none flex select-none flex-col gap-1.5 rounded-lg border border-dashed border-ink-700 bg-ink-900/40 p-2.5 opacity-60">
-                <span className="text-[11px] font-semibold text-muted">Segundo time (Slot 2)</span>
-                <p className="p-1 text-[11px] text-muted">Selecione o time base primeiro...</p>
+                <span className="text-xs font-semibold text-muted">Segundo time (Slot 2)</span>
+                <p className="p-1 text-xs text-muted">Selecione o time base primeiro...</p>
               </div>
             ) : (
               <div className="flex flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5 transition-colors hover:border-ink-600">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-paper-dim">Segundo time (Slot 2)</span>
+                  <span className="text-xs font-semibold text-paper-dim">Segundo time (Slot 2)</span>
                   {selectedTeams[1] && (
                     <button
                       type="button"
                       onClick={() => clearSlot(1)}
-                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-danger transition-colors hover:bg-danger/10"
+                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-medium text-danger transition-colors hover:bg-danger/10"
                     >
                       <CloseIcon className="h-3 w-3" />
                       Remover
@@ -932,7 +932,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                 </div>
                 {!selectedTeams[1] ? (
                   slot2Options.length === 0 ? (
-                    <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                    <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-xs leading-relaxed text-warn">
                       Nenhum time compatível disponível para o slot 2.
                     </div>
                   ) : (
@@ -962,17 +962,17 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                             <span className="truncate text-xs font-semibold text-paper">
                               {teamLabels.get(team.id) || team.player_name}
                             </span>
-                            <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium text-ok">
+                            <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-xs font-medium text-ok">
                               +{transitionCost1} VP (Slot 1)
                             </span>
                             {transitionCost3 !== null && (
-                              <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium text-ok">
+                              <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-xs font-medium text-ok">
                                 +{transitionCost3} VP (Slot 3)
                               </span>
                             )}
                           </div>
                           {team.rental_code && (
-                            <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-link">
+                            <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-xs leading-none text-link">
                               {team.rental_code}
                             </span>
                           )}
@@ -998,16 +998,16 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             {selectedTeams[0] && !selectedTeams[1] && selectedTeams[2] && (
               <div className="flex shrink-0 flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-paper-dim">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-paper-dim">
                     <BoltIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
                     <span className="truncate">Times possíveis para o slot 2</span>
                   </span>
-                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-xs font-medium text-muted">
                     {nonIsolatedSlot2Options.length} {nonIsolatedSlot2Options.length === 1 ? 'time' : 'times'}
                   </span>
                 </div>
                 {nonIsolatedSlot2Options.length === 0 ? (
-                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-xs leading-relaxed text-warn">
                     Nenhum time compatível com ambos os selecionados para o slot 2.
                   </div>
                 ) : (
@@ -1032,7 +1032,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                             {teamLabels.get(t.id) || t.player_name}
                           </span>
                           <div className="flex w-full items-center justify-between gap-1">
-                            <span className="shrink-0 rounded-sm border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
+                            <span className="shrink-0 rounded-sm border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-xs font-semibold text-accent">
                               {estimatedTotal} VP
                             </span>
                             <div className="flex shrink-0 gap-0.5">
@@ -1046,7 +1046,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                               ))}
                             </div>
                           </div>
-                          <div className="mt-0.5 flex items-center justify-between border-t border-ink-700/60 pt-1.5 text-[10px] font-medium text-muted">
+                          <div className="mt-0.5 flex items-center justify-between border-t border-ink-700/60 pt-1.5 text-xs font-medium text-muted">
                             <span>S1: +{cost1} VP</span>
                             <span>S3: +{cost3} VP</span>
                           </div>
@@ -1062,16 +1062,16 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             {selectedTeams[0] && selectedTeams[1] && !selectedTeams[2] && (
               <div className="flex shrink-0 flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-paper-dim">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-paper-dim">
                     <BoltIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
                     <span className="truncate">Times possíveis para o slot 3</span>
                   </span>
-                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-xs font-medium text-muted">
                     {nonIsolatedSlot3Options.length} {nonIsolatedSlot3Options.length === 1 ? 'time' : 'times'}
                   </span>
                 </div>
                 {nonIsolatedSlot3Options.length === 0 ? (
-                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                  <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-xs leading-relaxed text-warn">
                     Nenhum time compatível com ambos os selecionados para o slot 3.
                   </div>
                 ) : (
@@ -1096,7 +1096,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                             {teamLabels.get(t.id) || t.player_name}
                           </span>
                           <div className="flex w-full items-center justify-between gap-1">
-                            <span className="shrink-0 rounded-sm border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[10px] font-semibold text-accent">
+                            <span className="shrink-0 rounded-sm border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-xs font-semibold text-accent">
                               {estimatedTotal} VP
                             </span>
                             <div className="flex shrink-0 gap-0.5">
@@ -1110,7 +1110,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                               ))}
                             </div>
                           </div>
-                          <div className="mt-0.5 flex items-center justify-between border-t border-ink-700/60 pt-1.5 text-[10px] font-medium text-muted">
+                          <div className="mt-0.5 flex items-center justify-between border-t border-ink-700/60 pt-1.5 text-xs font-medium text-muted">
                             <span>S1: +{cost1} VP</span>
                             <span>S2: +{cost2} VP</span>
                           </div>
@@ -1125,18 +1125,18 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             {/* Slot 3: Terceiro Time */}
             {!selectedTeams[0] ? (
               <div className="pointer-events-none flex select-none flex-col gap-1.5 rounded-lg border border-dashed border-ink-700 bg-ink-900/40 p-2.5 opacity-60">
-                <span className="text-[11px] font-semibold text-muted">Terceiro time (Slot 3)</span>
-                <p className="p-1 text-[11px] text-muted">Selecione o time base primeiro...</p>
+                <span className="text-xs font-semibold text-muted">Terceiro time (Slot 3)</span>
+                <p className="p-1 text-xs text-muted">Selecione o time base primeiro...</p>
               </div>
             ) : (
               <div className="flex flex-col gap-1.5 rounded-lg border border-ink-700 bg-ink-850 p-2.5 transition-colors hover:border-ink-600">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-paper-dim">Terceiro time (Slot 3)</span>
+                  <span className="text-xs font-semibold text-paper-dim">Terceiro time (Slot 3)</span>
                   {selectedTeams[2] && (
                     <button
                       type="button"
                       onClick={() => clearSlot(2)}
-                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-danger transition-colors hover:bg-danger/10"
+                      className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-1.5 text-xs font-medium text-danger transition-colors hover:bg-danger/10"
                     >
                       <CloseIcon className="h-3 w-3" />
                       Remover
@@ -1145,7 +1145,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                 </div>
                 {!selectedTeams[2] ? (
                   slot3Options.length === 0 ? (
-                    <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-[11px] leading-relaxed text-warn">
+                    <div className="rounded-md border border-dashed border-warn/35 bg-warn/10 p-2 text-center text-xs leading-relaxed text-warn">
                       Nenhum time compatível disponível para o slot 3.
                     </div>
                   ) : (
@@ -1175,17 +1175,17 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                             <span className="truncate text-xs font-semibold text-paper">
                               {teamLabels.get(team.id) || team.player_name}
                             </span>
-                            <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium text-ok">
+                            <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-xs font-medium text-ok">
                               +{transitionCost1} VP (Slot 1)
                             </span>
                             {transitionCost2 !== null && (
-                              <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-medium text-ok">
+                              <span className="shrink-0 rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-xs font-medium text-ok">
                                 +{transitionCost2} VP (Slot 2)
                               </span>
                             )}
                           </div>
                           {team.rental_code && (
-                            <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-link">
+                            <span className="w-fit select-all rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-xs leading-none text-link">
                               {team.rental_code}
                             </span>
                           )}
@@ -1211,16 +1211,16 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
             {selectedTeams[0] && selectedTeams[1] && selectedTeams[2] && (
               <div className="flex shrink-0 flex-col gap-1.5 rounded-lg border border-ok/25 bg-ink-850 p-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold text-paper-dim">
+                  <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-semibold text-paper-dim">
                     <RefreshIcon className="h-3.5 w-3.5 shrink-0 text-ok" />
                     <span className="truncate">Times reservas (troca com custo zero)</span>
                   </span>
-                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                  <span className="shrink-0 rounded-md border border-ink-700 bg-ink-900 px-1.5 py-0.5 text-xs font-medium text-muted">
                     {possibleFourthTeams.length} {possibleFourthTeams.length === 1 ? 'time' : 'times'}
                   </span>
                 </div>
                 {possibleFourthTeams.length === 0 ? (
-                  <div className="rounded-md border border-dashed border-ink-700 bg-ink-900/60 p-2 text-center text-[11px] leading-relaxed text-muted">
+                  <div className="rounded-md border border-dashed border-ink-700 bg-ink-900/60 p-2 text-center text-xs leading-relaxed text-muted">
                     Nenhum time da reserva pode substituir os slots ativos com custo de 0 VP.
                   </div>
                 ) : (
@@ -1241,12 +1241,12 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                           </div>
 
                           <div className="mt-0.5 flex flex-col gap-1 border-t border-ink-700/60 pt-1.5">
-                            <span className="text-[10px] font-medium text-muted">Trocas possíveis</span>
+                            <span className="text-xs font-medium text-muted">Trocas possíveis</span>
                             <div className="flex flex-wrap gap-1">
                               {item.replacements.map(r => (
                                 <span
                                   key={r.slotIndex}
-                                  className="inline-flex items-center rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-semibold text-ok"
+                                  className="inline-flex items-center rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-xs font-semibold text-ok"
                                 >
                                   S{r.slotIndex}: {r.newTotalVp} VP
                                 </span>
@@ -1300,7 +1300,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
         const { name, nature, sharingMode, x, y } = activeTooltip;
         return (
           <div
-            className="pointer-events-none fixed z-[9999] mb-1 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-ink-700 bg-ink-900 px-2 py-1 text-[11px] leading-none text-paper"
+            className="pointer-events-none fixed z-[9999] mb-1 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-ink-700 bg-ink-900 px-2 py-1 text-xs leading-none text-paper"
             style={{
               left: `${x}px`,
               top: `${y}px`,

@@ -35,7 +35,7 @@ const PokemonCard = ({ poke }: PokemonCardProps) => {
             {poke.name || '???'}
           </div>
           <div
-            className="mt-0.5 truncate text-[10px] font-medium leading-tight text-accent-soft"
+            className="mt-0.5 truncate text-xs font-medium leading-tight text-accent-soft"
             title={poke.item ? `@ ${poke.item}` : 'Sem item'}
           >
             {poke.item ? `@ ${poke.item}` : 'Sem item'}
@@ -43,18 +43,18 @@ const PokemonCard = ({ poke }: PokemonCardProps) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-1 rounded-md bg-ink-900/70 px-1.5 py-1 text-[10px]">
+      <div className="grid grid-cols-1 gap-0.5 rounded-md bg-ink-900/70 px-1.5 py-1 text-xs sm:grid-cols-2 sm:gap-1">
         <div className="min-w-0 truncate" title={poke.ability || '-'}>
-          <span className="mr-1 text-[9px] font-medium text-muted">Hab.</span>
+          <span className="mr-1 font-medium text-muted">Hab.</span>
           <span className="font-medium text-paper-dim">{poke.ability || '-'}</span>
         </div>
-        <div className="min-w-0 truncate text-right" title={nature}>
-          <span className="mr-1 text-[9px] font-medium text-muted">Nat.</span>
+        <div className="min-w-0 truncate sm:text-right" title={nature}>
+          <span className="mr-1 font-medium text-muted">Nat.</span>
           <span className="font-medium text-raise">{nature}</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-6 gap-0.5 sm:gap-1">
+      <div className="grid grid-cols-3 gap-1 sm:grid-cols-6">
         {STATS.map(stat => {
           const isPlus = plus === stat;
           const isMinus = minus === stat;
@@ -73,14 +73,14 @@ const PokemonCard = ({ poke }: PokemonCardProps) => {
               }`}
             >
               <div
-                className={`text-[8px] font-medium leading-none ${
+                className={`text-xs font-medium leading-none ${
                   isPlus ? 'text-raise' : isMinus ? 'text-lower' : 'text-muted'
                 }`}
               >
                 {stat}
               </div>
               <div
-                className={`mt-0.5 font-mono text-[9px] font-semibold leading-tight tabular-nums sm:text-[10px] ${
+                className={`mt-0.5 font-mono text-xs font-semibold leading-tight tabular-nums sm:text-xs ${
                   isPlus
                     ? 'text-raise'
                     : isMinus
@@ -103,7 +103,7 @@ const PokemonCard = ({ poke }: PokemonCardProps) => {
           <div
             key={slot}
             title={poke.moves[slot] || ''}
-            className="truncate rounded-sm bg-ink-900/70 px-1 py-0.5 text-center text-[9px] font-medium leading-tight text-paper-dim sm:px-1.5 sm:py-1 sm:text-[10px]"
+            className="truncate rounded-sm bg-ink-900/70 px-1 py-0.5 text-center text-xs font-medium leading-tight text-paper-dim sm:px-1.5 sm:py-1 sm:text-xs"
           >
             {poke.moves[slot] || '-'}
           </div>

@@ -90,7 +90,7 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
 
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-ink-700 bg-ink-950 px-2.5 py-2 sm:gap-3">
             <div className="flex min-w-[180px] flex-1 items-center gap-2">
-              <label htmlFor="add-team-name" className="shrink-0 text-[11px] font-medium text-paper-dim">
+              <label htmlFor="add-team-name" className="shrink-0 text-xs font-medium text-paper-dim">
                 Nome
               </label>
               <input
@@ -107,7 +107,7 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="add-team-rental" className="shrink-0 text-[11px] font-medium text-paper-dim">
+              <label htmlFor="add-team-rental" className="shrink-0 text-xs font-medium text-paper-dim">
                 Rental
               </label>
               <input
@@ -122,7 +122,7 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
 
             <div className="shrink-0">
               <span
-                className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2 text-[11px] font-medium ${countTone}`}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2 text-xs font-medium ${countTone}`}
               >
                 {isComplete ? (
                   <CheckIcon className="h-3.5 w-3.5" />
@@ -138,12 +138,12 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
         <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto p-3 sm:p-4">
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
             <div className="flex min-w-0 flex-col gap-2">
-              <span className="text-[11px] font-semibold text-paper-dim">Preview dos Pokémon</span>
+              <span className="text-xs font-semibold text-paper-dim">Preview dos Pokémon</span>
 
               {parsedPasteTeam.length === 0 ? (
                 <div className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-ink-700 bg-ink-950/40 p-6 text-center sm:min-h-[280px]">
                   <ClipboardIcon className="h-6 w-6 text-faint" />
-                  <p className="text-xs leading-relaxed text-muted">
+                  <p className="text-[13px] leading-relaxed text-muted">
                     Cole o texto do Pokepaste ao lado para ver o preview da equipe.
                   </p>
                 </div>
@@ -157,11 +157,11 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
             </div>
 
             <div className="flex min-w-0 flex-col gap-1.5">
-              <label htmlFor="add-team-pokepaste" className="text-[11px] font-semibold text-paper-dim">
+              <label htmlFor="add-team-pokepaste" className="text-xs font-semibold text-paper-dim">
                 Pokepaste
               </label>
               {pasteError && (
-                <p role="alert" className="text-[11px] font-medium leading-relaxed text-danger">
+                <p role="alert" className="text-xs font-medium leading-relaxed text-danger">
                   {pasteError}
                 </p>
               )}
@@ -175,7 +175,7 @@ const AddTeamModal = ({ isOpen, onClose, onSave }: AddTeamModalProps) => {
                 placeholder={
                   'Aerodactyl @ Aerodactylite\nAbility: Unnerve\nLevel: 50\nEVs: 12 HP / 12 Atk / 9 Def / 1 SpD / 32 Spe\nJolly Nature\n- Rock Slide\n- Dual Wingbeat\n- Tailwind\n- Protect'
                 }
-                className="custom-scrollbar min-h-[220px] w-full flex-1 resize-none rounded-lg border border-ink-700 bg-ink-950 p-3 font-mono text-base leading-relaxed text-paper outline-none transition-colors placeholder:text-faint focus:border-accent sm:text-[11px] lg:min-h-[320px]"
+                className="custom-scrollbar min-h-[220px] w-full flex-1 resize-none rounded-lg border border-ink-700 bg-ink-950 p-3 font-mono text-base leading-relaxed text-paper outline-none transition-colors placeholder:text-faint focus:border-accent sm:text-sm lg:min-h-[320px]"
               />
             </div>
           </div>

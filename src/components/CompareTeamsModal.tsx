@@ -59,14 +59,14 @@ const CompareBuildCard = ({
               <span className="truncate text-xs font-semibold text-paper" title={label}>{label}</span>
               {team.rental_code && (
                 <span
-                  className="max-w-[88px] shrink-0 truncate rounded-sm border border-link/25 bg-link/10 px-1 py-0.5 font-mono text-[10px] leading-none text-link select-all"
+                  className="max-w-[132px] shrink-0 truncate rounded-sm border border-link/25 bg-link/10 px-1 py-0.5 font-mono text-xs leading-none text-link select-all"
                   title={team.rental_code}
                 >
                   {team.rental_code}
                 </span>
               )}
             </div>
-            <div className="mt-0.5 truncate text-[10px] font-medium text-accent-soft">
+            <div className="mt-0.5 truncate text-xs font-medium text-accent-soft">
               {poke.item ? `@ ${poke.item}` : 'Sem item'}
             </div>
           </div>
@@ -74,7 +74,7 @@ const CompareBuildCard = ({
 
         <div className="shrink-0">
           {isReference ? (
-            <span className="inline-flex items-center gap-1 rounded-md border border-accent/40 bg-accent/15 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-accent">
+            <span className="inline-flex items-center gap-1 rounded-md border border-accent/40 bg-accent/15 px-1.5 py-0.5 text-xs font-semibold leading-none text-accent">
               <StarIcon filled className="h-3 w-3" />
               Referência
             </span>
@@ -82,7 +82,7 @@ const CompareBuildCard = ({
             <button
               type="button"
               onClick={onSetReference}
-              className="inline-flex h-7 cursor-pointer items-center rounded-md border border-ink-600 bg-ink-900 px-2 text-[10px] font-medium text-paper-dim transition-colors hover:border-accent/50 hover:text-accent"
+              className="inline-flex h-7 cursor-pointer items-center rounded-md border border-ink-600 bg-ink-900 px-2 text-xs font-medium text-paper-dim transition-colors hover:border-accent/50 hover:text-accent"
             >
               Definir ref.
             </button>
@@ -90,13 +90,13 @@ const CompareBuildCard = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-1 rounded-md bg-ink-900/70 px-2 py-1 text-[10px]">
+      <div className="grid grid-cols-2 gap-1 rounded-md bg-ink-900/70 px-2 py-1 text-xs">
         <div className="min-w-0 truncate" title={poke.ability || '-'}>
-          <span className="mr-1 text-[9px] font-medium text-muted">Hab.</span>
+          <span className="mr-1 text-xs font-medium text-muted">Hab.</span>
           <span className="font-medium text-paper-dim">{poke.ability || '-'}</span>
         </div>
         <div className="min-w-0 truncate text-right" title={nature}>
-          <span className="mr-1 text-[9px] font-medium text-muted">Nat.</span>
+          <span className="mr-1 text-xs font-medium text-muted">Nat.</span>
           <span className="font-medium text-raise">{nature}</span>
         </div>
       </div>
@@ -121,14 +121,14 @@ const CompareBuildCard = ({
               }`}
             >
               <div
-                className={`text-[8px] font-medium leading-none ${
+                className={`text-xs font-medium leading-none ${
                   isPlus ? 'text-raise' : isMinus ? 'text-lower' : 'text-muted'
                 }`}
               >
                 {stat}
               </div>
               <div
-                className={`mt-0.5 font-mono text-[9px] font-semibold leading-tight tabular-nums ${
+                className={`mt-0.5 font-mono text-xs font-semibold leading-tight tabular-nums ${
                   isPlus
                     ? 'text-raise'
                     : isMinus
@@ -151,7 +151,7 @@ const CompareBuildCard = ({
           <div
             key={slot}
             title={poke.moves[slot] || ''}
-            className="truncate rounded-sm bg-ink-900/70 px-1.5 py-0.5 text-center text-[10px] font-medium leading-tight text-paper-dim"
+            className="truncate rounded-sm bg-ink-900/70 px-1.5 py-0.5 text-center text-xs font-medium leading-tight text-paper-dim"
           >
             {poke.moves[slot] || '-'}
           </div>
@@ -159,7 +159,7 @@ const CompareBuildCard = ({
       </div>
 
       {!isReference && refPoke && (
-        <div className="flex items-center justify-between gap-2 border-t border-ink-700/60 pt-1.5 text-[10px]">
+        <div className="flex items-center justify-between gap-2 border-t border-ink-700/60 pt-1.5 text-xs">
           <div className="flex items-center gap-1">
             {isCheapTransition ? (
               <span className="inline-flex items-center gap-1 font-semibold text-ok">
@@ -185,7 +185,7 @@ const CompareBuildCard = ({
       )}
 
       {isReference && (
-        <div className="border-t border-accent/25 pt-1.5 text-center text-[10px] font-medium text-accent">
+        <div className="border-t border-accent/25 pt-1.5 text-center text-xs font-medium text-accent">
           Build de referência para o cálculo
         </div>
       )}
@@ -259,7 +259,7 @@ const CompareTeamsModal = ({
           </div>
 
           <div className="flex min-w-[200px] flex-1 items-center gap-2 sm:max-w-md">
-            <label htmlFor="compare-pokemon" className="shrink-0 text-[11px] font-medium text-paper-dim">
+            <label htmlFor="compare-pokemon" className="shrink-0 text-xs font-medium text-paper-dim">
               Pokémon
             </label>
             <select
@@ -283,7 +283,7 @@ const CompareTeamsModal = ({
           {refBuild && (
             <div className="flex min-w-0 shrink items-center gap-1.5 rounded-md border border-accent/40 bg-accent/10 px-2 py-1">
               <StarIcon filled className="h-3 w-3 shrink-0 text-accent" />
-              <span className="shrink-0 text-[10px] font-medium text-accent">Ref.</span>
+              <span className="shrink-0 text-xs font-medium text-accent">Ref.</span>
               <span className="truncate text-xs font-semibold text-paper">
                 {teamLabels.get(refBuild.team.id) || refBuild.team.player_name}
               </span>
@@ -291,7 +291,7 @@ const CompareTeamsModal = ({
           )}
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            <span className="rounded-md border border-ink-700 bg-ink-850 px-2 py-1 text-[11px] font-medium text-muted">
+            <span className="rounded-md border border-ink-700 bg-ink-850 px-2 py-1 text-xs font-medium text-muted">
               {builds.length} {builds.length === 1 ? 'build' : 'builds'}
             </span>
             <button
@@ -325,7 +325,7 @@ const CompareTeamsModal = ({
             <div className="flex min-h-[180px] flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-ink-700 bg-ink-950/40 p-6 text-center">
               <CompareIcon className="h-6 w-6 text-faint" />
               <p className="text-xs font-medium text-paper-dim">Nenhum Pokémon selecionado.</p>
-              <p className="text-[11px] text-muted">
+              <p className="text-xs text-muted">
                 Escolha um Pokémon no menu acima para comparar as builds.
               </p>
             </div>
@@ -333,7 +333,7 @@ const CompareTeamsModal = ({
         </div>
 
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-ink-700/70 p-3 sm:px-4">
-          <span className="inline-flex items-center gap-1.5 text-[11px] leading-snug text-muted">
+          <span className="inline-flex items-center gap-1.5 text-[13px] leading-snug text-muted">
             <BoltIcon className="h-3.5 w-3.5 shrink-0 text-accent" />
             <span>Transições com custo de até 30 VP são compatíveis entre times.</span>
           </span>

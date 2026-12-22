@@ -44,7 +44,7 @@ const TeamCardRow = React.memo(({
         <div className="flex shrink-0 items-center gap-1">
           {team.rental_code && (
             <span
-              className="max-w-[92px] truncate rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-link select-all"
+              className="max-w-[92px] truncate rounded-sm border border-link/25 bg-link/10 px-1.5 py-0.5 font-mono text-xs leading-none text-link select-all"
               title={team.rental_code}
             >
               {team.rental_code}
@@ -66,10 +66,10 @@ const TeamCardRow = React.memo(({
                 updateTeamHomeCount(team.id, val);
               }}
               onFocus={(e) => e.target.select()}
-              className="w-3 bg-transparent text-center font-mono text-[10px] font-semibold text-paper focus:outline-none focus:text-accent"
+              className="w-4 bg-transparent text-center font-mono text-xs font-semibold text-paper focus:outline-none focus:text-accent"
               onClick={(e) => e.stopPropagation()}
             />
-            <span className="text-[10px] leading-none text-faint">/</span>
+            <span className="text-xs leading-none text-faint">/</span>
             <HomeIcon className="h-3 w-3 text-muted" />
           </div>
         </div>

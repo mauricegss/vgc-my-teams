@@ -38,7 +38,7 @@ const FrequencyModal = ({
                   Frequência e cópias
                 </h2>
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
                 Ajuste quantas cópias você tem de cada Pokémon. Com 2 cópias, dá para usar duas builds diferentes dele no mesmo trio sem custo de transição.
               </p>
             </div>
@@ -56,7 +56,7 @@ const FrequencyModal = ({
 
         <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
           {pokemonFrequencies.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-ink-700 bg-ink-950/40 p-6 text-center text-[11px] leading-relaxed text-muted">
+            <p className="rounded-lg border border-dashed border-ink-700 bg-ink-950/40 p-6 text-center text-[13px] leading-relaxed text-muted">
               Nenhum Pokémon aparece em mais de um time ativo.
             </p>
           ) : (
@@ -81,14 +81,14 @@ const FrequencyModal = ({
                       />
                       <div className="flex min-w-0 flex-col">
                         <span className="truncate text-xs font-semibold text-paper">{name}</span>
-                        <span className="truncate text-[10px] text-muted">
+                        <span className="truncate text-xs text-muted">
                           {count} {count === 1 ? 'vez' : 'vezes'}, {variations} {variations === 1 ? 'variação' : 'variações'}
                         </span>
                       </div>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-0.5 rounded-md border border-ink-700 bg-ink-950 p-0.5 pl-2">
-                      <span className="text-[10px] font-medium text-muted">Cópias</span>
+                      <span className="text-xs font-medium text-muted">Cópias</span>
                       <button
                         type="button"
                         onClick={() => {
