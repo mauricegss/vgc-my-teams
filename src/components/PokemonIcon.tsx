@@ -4,7 +4,6 @@ import { getPokeIcon, displayNatureName } from '../utils';
 interface PokemonIconProps {
   poke: { name: string; nature?: string };
   sharingMode?: 'identical' | 'copy' | null;
-  sizeClass?: string;
   setActiveTooltip: React.Dispatch<React.SetStateAction<{
     name: string;
     nature?: string;
@@ -17,7 +16,6 @@ interface PokemonIconProps {
 const PokemonIcon = React.memo(({
   poke,
   sharingMode,
-  sizeClass = 'h-6 w-6',
   setActiveTooltip
 }: PokemonIconProps) => {
   const ringClass = sharingMode === 'identical'
@@ -67,7 +65,7 @@ const PokemonIcon = React.memo(({
       <img
         src={getPokeIcon(poke.name)}
         alt={poke.name}
-        className={`pointer-events-none object-contain ${sizeClass}`}
+        className="pointer-events-none h-6 w-6 object-contain"
         onError={(e) => (e.currentTarget.src = 'https://r2.limitlesstcg.net/pokemon/gen9/unown.png')}
       />
     </div>

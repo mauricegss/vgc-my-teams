@@ -677,7 +677,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
         </div>
       </header>
 
-      <div className="flex flex-col gap-3 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2 lg:gap-4">
+      <div className="flex flex-col gap-3 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-4">
         {/* Banco de Times */}
         <section className="flex min-w-0 flex-col rounded-lg border border-ink-700 bg-ink-900 p-2.5 lg:h-full lg:min-h-0">
           <div className="mb-2 flex shrink-0 items-center justify-between gap-2">
@@ -853,8 +853,8 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                           }}
                           className="flex w-full cursor-pointer flex-col gap-2 rounded-lg border border-ink-700 bg-ink-900 p-2 text-left transition-colors hover:border-accent/50 hover:bg-ink-800 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                         >
-                          <div className="grid min-w-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:divide-x sm:divide-ink-700/60">
-                            <div className={teamB ? 'min-w-0 sm:pr-2' : 'min-w-0'}>
+                          <div className="grid min-w-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 sm:divide-x sm:divide-ink-700/60 lg:grid-cols-1 lg:divide-x-0 xl:grid-cols-2 xl:divide-x">
+                            <div className={teamB ? 'min-w-0 sm:pr-2 lg:pr-0 xl:pr-2' : 'min-w-0'}>
                               <span className="block truncate text-xs font-semibold text-paper">
                                 {teamLabels.get(teamA.id) || teamA.player_name}
                               </span>
@@ -870,7 +870,7 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                               </div>
                             </div>
                             {teamB ? (
-                              <div className="min-w-0 border-t border-ink-700/60 pt-2 sm:border-t-0 sm:pl-2 sm:pt-0">
+                              <div className="min-w-0 border-t border-ink-700/60 pt-2 sm:border-t-0 sm:pl-2 sm:pt-0 lg:border-t lg:border-ink-700/60 lg:pl-0 lg:pt-2 xl:border-t-0 xl:pl-2 xl:pt-0">
                                 <span className="block truncate text-xs font-semibold text-paper">
                                   {teamLabels.get(teamB.id) || teamB.player_name}
                                 </span>
@@ -886,13 +886,13 @@ function TeamSpace({ user, onLogout }: TeamSpaceProps) {
                                 </div>
                               </div>
                             ) : (
-                              <div className="flex items-center border-t border-ink-700/60 pt-2 sm:border-t-0 sm:pl-2 sm:pt-0">
+                              <div className="flex items-center border-t border-ink-700/60 pt-2 sm:border-t-0 sm:pl-2 sm:pt-0 lg:border-t lg:border-ink-700/60 lg:pl-0 lg:pt-2 xl:border-t-0 xl:pl-2 xl:pt-0">
                                 <span className="text-[11px] text-muted">Sem time adicional</span>
                               </div>
                             )}
                           </div>
 
-                          <div className="flex shrink-0 items-center justify-between gap-2 border-t border-ink-700/60 pt-2 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0">
+                          <div className="flex shrink-0 items-center justify-between gap-2 border-t border-ink-700/60 pt-2 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0 lg:flex-row lg:items-center lg:justify-between lg:border-l-0 lg:border-t lg:border-ink-700/60 lg:pl-0 lg:pt-2 xl:flex-col xl:items-end xl:border-l xl:border-t-0 xl:pl-2 xl:pt-0">
                             <span className="rounded-sm border border-ok/30 bg-ok/10 px-1.5 py-0.5 text-[10px] font-semibold text-ok">
                               {totalVp} VP
                             </span>
